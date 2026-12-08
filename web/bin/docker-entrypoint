@@ -1,0 +1,10 @@
+#!/bin/sh
+set -e
+
+bun run db:migrate
+
+if [ "$#" -eq 0 ]; then
+  exec bun src/cluster/serve.ts
+fi
+
+exec "$@"

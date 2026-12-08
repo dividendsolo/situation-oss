@@ -1,0 +1,420 @@
+[
+  {
+    "title": "Extremely high air defense activity over Jordan due to Iranian attacks. «QT @Conflict_Radar: WATCH: Iran fired a cluster missile at US base in Jordan.»",
+    "source": "@Conflict_Radar",
+    "note": "issue #47 row: air-defense aftermath, regex silenced by due to, LLM keeps it silent",
+    "expects_llm": true,
+    "llm_json": "{\"sounds\": [], \"launch_kind\": \"none\", \"reason\": \"The line reports air defense activity after the fact; the quoted block is context, nothing is in the air.\"}",
+    "expected": {
+      "sounds": [],
+      "launch_kind": null
+    }
+  },
+  {
+    "title": "MAJOR DEVELOPMENT JORDANIAN SOURCE TO AL ARABIYA: A LARGE NUMBER PF INJURED AMERICAN SOLDIERS HAVE BEEN TRANSPORTED TO THE RAMSTEIN AIRBASE IN GERMANY. THERE ARE CASUALTIES WITH LIFE-THREATENING INJURIES AS A RESULT OF THE IRANIAN MISSILE ATTACKS ON U.S. BASES IN JORDAN.",
+    "source": "@WW3_Monitor",
+    "note": "issue #50 row: casualty report, regex silenced by as a result of, LLM keeps it silent",
+    "expects_llm": true,
+    "llm_json": "{\"sounds\": [], \"launch_kind\": \"none\", \"reason\": \"The line reports casualties after the fact; the causal clause is the aftermath, not a live launch.\"}",
+    "expected": {
+      "sounds": [],
+      "launch_kind": null
+    }
+  },
+  {
+    "title": "BIG DEVELOPMENT EXPLOSIONS HEARD ON QESHM ISLAND DUE TO MISSILE LAUNCHES TOWARDS THE STRAIT OF HORMUZ",
+    "source": "@WW3_Monitor",
+    "note": "issue #78 row: the launches are the event itself, the due-to clause is the cause",
+    "expects_llm": true,
+    "llm_json": "{\"sounds\": [\"missile\"], \"launch_kind\": \"missile\", \"reason\": \"Missile launches towards the Strait of Hormuz are the event itself; the causal clause names the cause, not the aftermath.\"}",
+    "expected": {
+      "sounds": ["missile"],
+      "launch_kind": "missile"
+    }
+  },
+  {
+    "title": "Iran is currently firing ballistic missiles towards US targets in response to this attack",
+    "source": "@nostre_damus",
+    "note": "spike row: a live launch framed with in response to, regex silences it",
+    "expects_llm": true,
+    "llm_json": "{\"sounds\": [\"missile\"], \"launch_kind\": \"missile\", \"reason\": \"Iran is firing ballistic missiles now; in response to explains the cause of a live launch.\"}",
+    "expected": {
+      "sounds": ["missile"],
+      "launch_kind": "missile"
+    }
+  },
+  {
+    "title": "REPORTS SAY IRAN HAS LAUNCHED 40 MISSILES SO FAR IN THIS ATTACK",
+    "source": "@WW3_Monitor",
+    "note": "spike row: a live launch arriving with its reports framing",
+    "expects_llm": true,
+    "llm_json": "{\"sounds\": [\"missile\"], \"launch_kind\": \"missile\", \"reason\": \"The launch is the event itself arriving with its sourcing; reports say frames a live launch.\"}",
+    "expected": {
+      "sounds": ["missile"],
+      "launch_kind": "missile"
+    }
+  },
+  {
+    "title": "BREAKING: Iran has just struck 2 vessels at the same time with 4 missiles in the US-backed southern Omani corridor of the Strait of Hormuz, while transiting under US escort, with one vessel on fire and the status of the second unknown, per UKMTO.",
+    "source": "@HormuzLetter",
+    "note": "issue #118 row: a completed strike with a weapon is a hit, not a launch; explosion, no launch",
+    "expects_llm": true,
+    "llm_json": "{\"sounds\": [\"explosion\"], \"launch_kind\": \"none\", \"reason\": \"The strike has already landed: it sounds the explosion and nothing is in the air.\"}",
+    "expected": {
+      "sounds": ["explosion"],
+      "launch_kind": null
+    }
+  },
+  {
+    "title": "The Houthis are launching missiles towards Saudi Arabia where is Pakistan & Turkey",
+    "source": "@nostre_damus",
+    "note": "issue #117 row: one target per preposition, the nearest place, so the row draws one arc; the classifier keeps the missile sound (the one-target rule is the board's arc rule)",
+    "expects_llm": true,
+    "llm_json": "{\"sounds\": [\"missile\"], \"launch_kind\": \"missile\", \"reason\": \"The Houthis are launching missiles at Saudi Arabia now; the where clause is a rhetorical tail, not a second target.\"}",
+    "expected": {
+      "sounds": ["missile"],
+      "launch_kind": "missile"
+    }
+  },
+  {
+    "title": "Historic NYT v. OpenAI copyright battle heats up",
+    "source": "@techwire",
+    "expects_llm": false,
+    "expected": {
+      "sounds": [],
+      "launch_kind": null
+    }
+  },
+  {
+    "title": "Liverpool vs Atletico Madrid",
+    "source": "@sportscast",
+    "expects_llm": false,
+    "expected": {
+      "sounds": [],
+      "launch_kind": null
+    }
+  },
+  {
+    "title": "Baby orangutans found in Indian forest",
+    "source": "@wildlifenow",
+    "expects_llm": false,
+    "expected": {
+      "sounds": [],
+      "launch_kind": null
+    }
+  },
+  {
+    "title": "Apple unveils the iPhone 18 with a foldable display at Tuesday's event",
+    "source": "@techwire",
+    "expects_llm": false,
+    "expected": {
+      "sounds": [],
+      "launch_kind": null
+    }
+  },
+  {
+    "title": "S&P 500 closes at a record high as tech earnings beat estimates",
+    "source": "@marketwatch",
+    "expects_llm": false,
+    "expected": {
+      "sounds": [],
+      "launch_kind": null
+    }
+  },
+  {
+    "title": "Manchester City beats Arsenal 2-1 in the title decider",
+    "source": "@sportscast",
+    "expects_llm": false,
+    "expected": {
+      "sounds": [],
+      "launch_kind": null
+    }
+  },
+  {
+    "title": "Boeing shares jump after the company announces a new CEO",
+    "source": "@marketwatch",
+    "expects_llm": false,
+    "expected": {
+      "sounds": [],
+      "launch_kind": null
+    }
+  },
+  {
+    "title": "OpenAI raises $10 billion in a new funding round",
+    "source": "@techwire",
+    "expects_llm": false,
+    "expected": {
+      "sounds": [],
+      "launch_kind": null
+    }
+  },
+  {
+    "title": "Netflix adds 12 million subscribers in the third quarter",
+    "source": "@mediadaily",
+    "expects_llm": false,
+    "expected": {
+      "sounds": [],
+      "launch_kind": null
+    }
+  },
+  {
+    "title": "Amazon opens its first physical grocery store in London",
+    "source": "@bizwire",
+    "expects_llm": false,
+    "expected": {
+      "sounds": [],
+      "launch_kind": null
+    }
+  },
+  {
+    "title": "Tesla recalls 200,000 vehicles over a software issue",
+    "source": "@autonews",
+    "expects_llm": false,
+    "expected": {
+      "sounds": [],
+      "launch_kind": null
+    }
+  },
+  {
+    "title": "Taylor Swift announces a world tour for next summer",
+    "source": "@entertain",
+    "expects_llm": false,
+    "expected": {
+      "sounds": [],
+      "launch_kind": null
+    }
+  },
+  {
+    "title": "The Oscars move the ceremony to January next year",
+    "source": "@entertain",
+    "expects_llm": false,
+    "expected": {
+      "sounds": [],
+      "launch_kind": null
+    }
+  },
+  {
+    "title": "Google settles the antitrust case with a $5 billion fine",
+    "source": "@techwire",
+    "expects_llm": false,
+    "expected": {
+      "sounds": [],
+      "launch_kind": null
+    }
+  },
+  {
+    "title": "Chipmaker Nvidia reports record revenue from AI data centers",
+    "source": "@marketwatch",
+    "expects_llm": false,
+    "expected": {
+      "sounds": [],
+      "launch_kind": null
+    }
+  },
+  {
+    "title": "Scientists discover a new exoplanet in a habitable zone",
+    "source": "@spacedaily",
+    "expects_llm": false,
+    "expected": {
+      "sounds": [],
+      "launch_kind": null
+    }
+  },
+  {
+    "title": "A 7.2 magnitude earthquake strikes off the coast of Japan",
+    "source": "@geonews",
+    "expects_llm": false,
+    "expected": {
+      "sounds": [],
+      "launch_kind": null
+    }
+  },
+  {
+    "title": "Stock market rally fades as bond yields rise",
+    "source": "@marketwatch",
+    "expects_llm": false,
+    "expected": {
+      "sounds": [],
+      "launch_kind": null
+    }
+  },
+  {
+    "title": "The Louvre opens a new wing for modern art",
+    "source": "@artbeat",
+    "expects_llm": false,
+    "expected": {
+      "sounds": [],
+      "launch_kind": null
+    }
+  },
+  {
+    "title": "EU leaders agree on a new migration pact after all-night talks",
+    "source": "@bizwire",
+    "expects_llm": false,
+    "expected": {
+      "sounds": [],
+      "launch_kind": null
+    }
+  },
+  {
+    "title": "Ferrari unveils a hybrid supercar at the Geneva auto show",
+    "source": "@autonews",
+    "expects_llm": false,
+    "expected": {
+      "sounds": [],
+      "launch_kind": null
+    }
+  },
+  {
+    "title": "The NBA finals go to game seven for the first time in a decade",
+    "source": "@sportscast",
+    "expects_llm": false,
+    "expected": {
+      "sounds": [],
+      "launch_kind": null
+    }
+  },
+  {
+    "title": "WhatsApp rolls out end-to-end encrypted backups to all users",
+    "source": "@techwire",
+    "expects_llm": false,
+    "expected": {
+      "sounds": [],
+      "launch_kind": null
+    }
+  },
+  {
+    "title": "McDonald's tests a new plant-based burger in three cities",
+    "source": "@bizwire",
+    "expects_llm": false,
+    "expected": {
+      "sounds": [],
+      "launch_kind": null
+    }
+  },
+  {
+    "title": "The Royal Mint releases a new coin featuring King Charles",
+    "source": "@bizwire",
+    "expects_llm": false,
+    "expected": {
+      "sounds": [],
+      "launch_kind": null
+    }
+  },
+  {
+    "title": "Scientists grow a human heart valve from stem cells",
+    "source": "@meddaily",
+    "expects_llm": false,
+    "expected": {
+      "sounds": [],
+      "launch_kind": null
+    }
+  },
+  {
+    "title": "The Venice Film Festival opens with a surprise Palme d'Or winner",
+    "source": "@entertain",
+    "expects_llm": false,
+    "expected": {
+      "sounds": [],
+      "launch_kind": null
+    }
+  },
+  {
+    "title": "Norway's sovereign wealth fund posts a record annual profit",
+    "source": "@marketwatch",
+    "expects_llm": false,
+    "expected": {
+      "sounds": [],
+      "launch_kind": null
+    }
+  },
+  {
+    "title": "A rare white tiger is born at the San Diego zoo",
+    "source": "@wildlifenow",
+    "expects_llm": false,
+    "expected": {
+      "sounds": [],
+      "launch_kind": null
+    }
+  },
+  {
+    "title": "The PGA championship moves to a new course in Texas",
+    "source": "@sportscast",
+    "expects_llm": false,
+    "expected": {
+      "sounds": [],
+      "launch_kind": null
+    }
+  },
+  {
+    "title": "Spotify raises its subscription prices in the US",
+    "source": "@bizwire",
+    "expects_llm": false,
+    "expected": {
+      "sounds": [],
+      "launch_kind": null
+    }
+  },
+  {
+    "title": "The Hubble telescope captures a new image of the Pillars of Creation",
+    "source": "@spacedaily",
+    "expects_llm": false,
+    "expected": {
+      "sounds": [],
+      "launch_kind": null
+    }
+  },
+  {
+    "title": "Barcelona's new stadium project wins planning approval",
+    "source": "@sportscast",
+    "expects_llm": false,
+    "expected": {
+      "sounds": [],
+      "launch_kind": null
+    }
+  },
+  {
+    "title": "Russia to sell more high tech missiles to Iran BRICS stick together",
+    "source": "@nostre_damus",
+    "note": "issue #877 row: a missile sale is trade news, not a launch",
+    "expects_llm": true,
+    "llm_json": "{\"sounds\": [], \"launch_kind\": \"none\", \"reason\": \"Russia is selling missiles to Iran; a sale is trade news, nothing is in the air.\"}",
+    "expected": {
+      "sounds": [],
+      "launch_kind": null
+    }
+  },
+  {
+    "title": "JUST IN: 🇷🇺🇮🇷 Russia in talks to sell advanced missiles to Iran.",
+    "source": "@bricsinfo",
+    "note": "issue #877 row: talks over a missile deal are trade news, not a launch",
+    "expects_llm": true,
+    "llm_json": "{\"sounds\": [], \"launch_kind\": \"none\", \"reason\": \"Russia is in talks to sell missiles to Iran; a deal under discussion, nothing is in the air.\"}",
+    "expected": {
+      "sounds": [],
+      "launch_kind": null
+    }
+  },
+  {
+    "title": "Iran and Russia are in talks over a deal to send S-400 advanced air defence systems to Tehran, reports The Telegraph.",
+    "source": "@FaytuksNetwork",
+    "note": "issue #877 row: the guard, a deal to send systems that was silent before the fix and stays silent",
+    "expects_llm": true,
+    "llm_json": "{\"sounds\": [], \"launch_kind\": \"none\", \"reason\": \"A deal to send S-400 systems, reported by the Telegraph: trade news, nothing is in the air.\"}",
+    "expected": {
+      "sounds": [],
+      "launch_kind": null
+    }
+  },
+  {
+    "title": "Iran launches missiles at Israel as the arms deal collapses",
+    "source": "@nostre_damus",
+    "note": "issue #877 row: a real launch still flies with a trade word in the line",
+    "expects_llm": true,
+    "llm_json": "{\"sounds\": [\"missile\"], \"launch_kind\": \"missile\", \"reason\": \"Iran is launching missiles now; the arms deal in the tail is context.\"}",
+    "expected": {
+      "sounds": ["missile"],
+      "launch_kind": "missile"
+    }
+  }
+]

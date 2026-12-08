@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+web="$root/web"
+port="${1:-}"
+
+if [ -z "$port" ]; then
+  echo "usage: bin/qa-worker <port> [worker args]   the port bin/qa-serve runs on, e.g. 3400"
+  exit 2
+fi
+
+[ -d "$web/node_modules" ] || bun install --frozen-lockfile --cwd "$web"
+
+cd "$web"
+shift
+exec bun src/qa/cli.ts worker "$port" "$@"

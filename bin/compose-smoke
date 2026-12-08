@@ -1,0 +1,47 @@
+#!/bin/sh
+set -eu
+
+cd "$(dirname "$0")/.."
+
+project="situation-smoke-$$"
+port="${SITUATION_PORT:-18080}"
+export SITUATION_PORT="$port"
+export BETTER_AUTH_SECRET="compose-smoke-secret"
+export BETTER_AUTH_URL="http://localhost:$port"
+export X_BEARER_TOKEN="stub-x-key"
+
+compose() { docker compose -p "$project" "$@"; }
+
+finish() {
+  status=$?
+  if [ "$status" -ne 0 ]; then compose logs --tail 80 || true; fi
+  compose down -v --remove-orphans >/dev/null 2>&1 || true
+  exit "$status"
+}
+trap finish EXIT
+
+compose up -d --build --wait --wait-timeout 300
+
+up="$(curl -fsS "http://127.0.0.1:$port/up")"
+[ "$up" = "OK" ] || { echo "compose-smoke: /up answered '$up'"; exit 1; }
+echo "compose-smoke: /up answered OK"
+
+tries=0
+until compose logs worker 2>/dev/null | grep -q "worker: running"; do
+  tries=$((tries + 1))
+  [ "$tries" -le 60 ] || { echo "compose-smoke: the worker did not start"; exit 1; }
+  sleep 2
+done
+echo "compose-smoke: the worker started"
+
+tries=0
+until compose logs worker 2>/dev/null | grep -q "worker: x-refresh"; do
+  tries=$((tries + 1))
+  [ "$tries" -le 60 ] || { echo "compose-smoke: x-refresh never ran"; exit 1; }
+  sleep 2
+done
+if compose logs worker | grep -q "X_BEARER_TOKEN is not set"; then
+  echo "compose-smoke: the worker did not get the X key"
+  exit 1
+fi
+echo "compose-smoke: the worker read X with the key"

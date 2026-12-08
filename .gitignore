@@ -1,0 +1,11 @@
+/.env*
+!/.env.example
+/.artifacts/
+.artifacts/
+.worktrees/
+
+/.sandcastle/
+/config/master.key
+/log/
+/storage/
+/tmp/

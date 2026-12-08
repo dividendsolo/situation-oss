@@ -1,0 +1,22 @@
+population:
+  base: 341000000
+  at: "2026-07-01T00:00:00Z"
+  per_second: 0.0476
+
+tickers:
+  - key: national_debt
+    label: National debt
+    unit: usd
+    decimals: 0
+  - key: debt_per_citizen
+    label: Debt per citizen
+    unit: usd
+    decimals: 0
+  - key: interest_fytd
+    label: Interest on the debt, FYTD
+    unit: usd
+    decimals: 0
+  - key: deficit_fytd
+    label: Deficit, FYTD
+    unit: usd
+    decimals: 0

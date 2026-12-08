@@ -1,0 +1,394 @@
+{
+ "data": [
+  {
+   "record_date": "2026-07-31",
+   "classification_desc": "Off-Budget Outlays",
+   "current_fytd_budget_amt": "1241911491601.34",
+   "current_month_budget_amt": "123108548508.64"
+  },
+  {
+   "record_date": "2026-07-31",
+   "classification_desc": "Total Surplus (+) or Deficit (-)",
+   "current_fytd_budget_amt": "-1798816211853.03",
+   "current_month_budget_amt": "-432307874621.48"
+  },
+  {
+   "record_date": "2026-07-31",
+   "classification_desc": "On-Budget Surplus (+) or Deficit (-)",
+   "current_fytd_budget_amt": "-1682694428002.04",
+   "current_month_budget_amt": "-411744326112.84"
+  },
+  {
+   "record_date": "2026-07-31",
+   "classification_desc": "Off-Budget Surplus (+) or Deficit (-)",
+   "current_fytd_budget_amt": "-116121783850.99",
+   "current_month_budget_amt": "-20563548508.64"
+  },
+  {
+   "record_date": "2026-07-31",
+   "classification_desc": "Total On-Budget and Off-Budget Financing",
+   "current_fytd_budget_amt": "1798816211853.03",
+   "current_month_budget_amt": "432307874621.48"
+  },
+  {
+   "record_date": "2026-07-31",
+   "classification_desc": "Means of Financing:",
+   "current_fytd_budget_amt": "null",
+   "current_month_budget_amt": "null"
+  },
+  {
+   "record_date": "2026-07-31",
+   "classification_desc": "Borrowing from the Public",
+   "current_fytd_budget_amt": "1700726005915.21",
+   "current_month_budget_amt": "361205703544.08"
+  },
+  {
+   "record_date": "2026-07-31",
+   "classification_desc": "Reduction of Operating Cash, Increase (-)",
+   "current_fytd_budget_amt": "14259512969.86",
+   "current_month_budget_amt": "42579476350.28"
+  },
+  {
+   "record_date": "2026-07-31",
+   "classification_desc": "By Other Means",
+   "current_fytd_budget_amt": "83830692967.96",
+   "current_month_budget_amt": "28522694727.12"
+  },
+  {
+   "record_date": "2026-07-31",
+   "classification_desc": "Total On-Budget and Off-Budget Results:",
+   "current_fytd_budget_amt": "null",
+   "current_month_budget_amt": "null"
+  },
+  {
+   "record_date": "2026-07-31",
+   "classification_desc": "Total Receipts",
+   "current_fytd_budget_amt": "4485419503881.15",
+   "current_month_budget_amt": "334009875555.79"
+  },
+  {
+   "record_date": "2026-07-31",
+   "classification_desc": "On-Budget Receipts",
+   "current_fytd_budget_amt": "3359629796130.80",
+   "current_month_budget_amt": "231464875555.79"
+  },
+  {
+   "record_date": "2026-07-31",
+   "classification_desc": "Off-Budget Receipts",
+   "current_fytd_budget_amt": "1125789707750.35",
+   "current_month_budget_amt": "102545000000.00"
+  },
+  {
+   "record_date": "2026-07-31",
+   "classification_desc": "Total Outlays",
+   "current_fytd_budget_amt": "6284235715734.18",
+   "current_month_budget_amt": "766317750177.27"
+  },
+  {
+   "record_date": "2026-07-31",
+   "classification_desc": "On-Budget Outlays",
+   "current_fytd_budget_amt": "5042324224132.84",
+   "current_month_budget_amt": "643209201668.63"
+  },
+  {
+   "record_date": "2026-06-30",
+   "classification_desc": "On-Budget Surplus (+) or Deficit (-)",
+   "current_fytd_budget_amt": "-1270950101889.20",
+   "current_month_budget_amt": "-128723862571.22"
+  },
+  {
+   "record_date": "2026-06-30",
+   "classification_desc": "Off-Budget Surplus (+) or Deficit (-)",
+   "current_fytd_budget_amt": "-95558235342.35",
+   "current_month_budget_amt": "8418586984.85"
+  },
+  {
+   "record_date": "2026-06-30",
+   "classification_desc": "Total On-Budget and Off-Budget Financing",
+   "current_fytd_budget_amt": "1366508337231.55",
+   "current_month_budget_amt": "120305275586.37"
+  },
+  {
+   "record_date": "2026-06-30",
+   "classification_desc": "Total On-Budget and Off-Budget Results:",
+   "current_fytd_budget_amt": "null",
+   "current_month_budget_amt": "null"
+  },
+  {
+   "record_date": "2026-06-30",
+   "classification_desc": "Total Receipts",
+   "current_fytd_budget_amt": "4151409628325.36",
+   "current_month_budget_amt": "495761481568.70"
+  },
+  {
+   "record_date": "2026-06-30",
+   "classification_desc": "On-Budget Receipts",
+   "current_fytd_budget_amt": "3128164920575.01",
+   "current_month_budget_amt": "374809467941.55"
+  },
+  {
+   "record_date": "2026-06-30",
+   "classification_desc": "Off-Budget Receipts",
+   "current_fytd_budget_amt": "1023244707750.35",
+   "current_month_budget_amt": "120952013627.15"
+  },
+  {
+   "record_date": "2026-06-30",
+   "classification_desc": "Total Outlays",
+   "current_fytd_budget_amt": "5517917965556.91",
+   "current_month_budget_amt": "616066757155.07"
+  },
+  {
+   "record_date": "2026-06-30",
+   "classification_desc": "On-Budget Outlays",
+   "current_fytd_budget_amt": "4399115022464.21",
+   "current_month_budget_amt": "503533330512.77"
+  },
+  {
+   "record_date": "2026-06-30",
+   "classification_desc": "Off-Budget Outlays",
+   "current_fytd_budget_amt": "1118802943092.70",
+   "current_month_budget_amt": "112533426642.30"
+  },
+  {
+   "record_date": "2026-06-30",
+   "classification_desc": "Total Surplus (+) or Deficit (-)",
+   "current_fytd_budget_amt": "-1366508337231.55",
+   "current_month_budget_amt": "-120305275586.37"
+  },
+  {
+   "record_date": "2026-06-30",
+   "classification_desc": "Means of Financing:",
+   "current_fytd_budget_amt": "null",
+   "current_month_budget_amt": "null"
+  },
+  {
+   "record_date": "2026-06-30",
+   "classification_desc": "Borrowing from the Public",
+   "current_fytd_budget_amt": "1339520302371.13",
+   "current_month_budget_amt": "166100025190.38"
+  },
+  {
+   "record_date": "2026-06-30",
+   "classification_desc": "Reduction of Operating Cash, Increase (-)",
+   "current_fytd_budget_amt": "-28319963380.42",
+   "current_month_budget_amt": "-15263623067.96"
+  },
+  {
+   "record_date": "2026-06-30",
+   "classification_desc": "By Other Means",
+   "current_fytd_budget_amt": "55307998240.84",
+   "current_month_budget_amt": "-30531126536.05"
+  },
+  {
+   "record_date": "2026-05-31",
+   "classification_desc": "Total On-Budget and Off-Budget Results:",
+   "current_fytd_budget_amt": "null",
+   "current_month_budget_amt": "null"
+  },
+  {
+   "record_date": "2026-05-31",
+   "classification_desc": "Total On-Budget and Off-Budget Financing",
+   "current_fytd_budget_amt": "1246203266386.93",
+   "current_month_budget_amt": "292648462083.74"
+  },
+  {
+   "record_date": "2026-05-31",
+   "classification_desc": "Means of Financing:",
+   "current_fytd_budget_amt": "null",
+   "current_month_budget_amt": "null"
+  },
+  {
+   "record_date": "2026-05-31",
+   "classification_desc": "Borrowing from the Public",
+   "current_fytd_budget_amt": "1173420277180.75",
+   "current_month_budget_amt": "241002406114.16"
+  },
+  {
+   "record_date": "2026-05-31",
+   "classification_desc": "Reduction of Operating Cash, Increase (-)",
+   "current_fytd_budget_amt": "-13056340312.46",
+   "current_month_budget_amt": "65501506178.73"
+  },
+  {
+   "record_date": "2026-05-31",
+   "classification_desc": "By Other Means",
+   "current_fytd_budget_amt": "85839329518.64",
+   "current_month_budget_amt": "-13855450209.15"
+  },
+  {
+   "record_date": "2026-05-31",
+   "classification_desc": "Total Receipts",
+   "current_fytd_budget_amt": "3655648146756.66",
+   "current_month_budget_amt": "335512183227.42"
+  },
+  {
+   "record_date": "2026-05-31",
+   "classification_desc": "On-Budget Receipts",
+   "current_fytd_budget_amt": "2753355452633.46",
+   "current_month_budget_amt": "225440183227.42"
+  },
+  {
+   "record_date": "2026-05-31",
+   "classification_desc": "Off-Budget Receipts",
+   "current_fytd_budget_amt": "902292694123.20",
+   "current_month_budget_amt": "110072000000.00"
+  },
+  {
+   "record_date": "2026-05-31",
+   "classification_desc": "Total Outlays",
+   "current_fytd_budget_amt": "4901851413143.59",
+   "current_month_budget_amt": "628160645311.16"
+  },
+  {
+   "record_date": "2026-05-31",
+   "classification_desc": "On-Budget Outlays",
+   "current_fytd_budget_amt": "3895581896693.19",
+   "current_month_budget_amt": "490896129074.90"
+  },
+  {
+   "record_date": "2026-05-31",
+   "classification_desc": "Off-Budget Outlays",
+   "current_fytd_budget_amt": "1006269516450.40",
+   "current_month_budget_amt": "137264516236.26"
+  },
+  {
+   "record_date": "2026-05-31",
+   "classification_desc": "Total Surplus (+) or Deficit (-)",
+   "current_fytd_budget_amt": "-1246203266386.93",
+   "current_month_budget_amt": "-292648462083.74"
+  },
+  {
+   "record_date": "2026-05-31",
+   "classification_desc": "On-Budget Surplus (+) or Deficit (-)",
+   "current_fytd_budget_amt": "-1142226444059.73",
+   "current_month_budget_amt": "-265455945847.48"
+  },
+  {
+   "record_date": "2026-05-31",
+   "classification_desc": "Off-Budget Surplus (+) or Deficit (-)",
+   "current_fytd_budget_amt": "-103976822327.20",
+   "current_month_budget_amt": "-27192516236.26"
+  },
+  {
+   "record_date": "2026-04-30",
+   "classification_desc": "On-Budget Surplus (+) or Deficit (-)",
+   "current_fytd_budget_amt": "-876770493212.25",
+   "current_month_budget_amt": "194874337191.00"
+  },
+  {
+   "record_date": "2026-04-30",
+   "classification_desc": "Off-Budget Surplus (+) or Deficit (-)",
+   "current_fytd_budget_amt": "-76784306090.94",
+   "current_month_budget_amt": "20149803006.77"
+  },
+  {
+   "record_date": "2026-04-30",
+   "classification_desc": "Means of Financing:",
+   "current_fytd_budget_amt": "null",
+   "current_month_budget_amt": "null"
+  },
+  {
+   "record_date": "2026-04-30",
+   "classification_desc": "Reduction of Operating Cash, Increase (-)",
+   "current_fytd_budget_amt": "-78557846491.19",
+   "current_month_budget_amt": "-76383105945.66"
+  },
+  {
+   "record_date": "2026-04-30",
+   "classification_desc": "By Other Means",
+   "current_fytd_budget_amt": "99694774727.79",
+   "current_month_budget_amt": "21593218854.66"
+  },
+  {
+   "record_date": "2026-04-30",
+   "classification_desc": "Total On-Budget and Off-Budget Results:",
+   "current_fytd_budget_amt": "null",
+   "current_month_budget_amt": "null"
+  },
+  {
+   "record_date": "2026-04-30",
+   "classification_desc": "Total Receipts",
+   "current_fytd_budget_amt": "3320133396784.26",
+   "current_month_budget_amt": "837340124248.53"
+  },
+  {
+   "record_date": "2026-04-30",
+   "classification_desc": "On-Budget Receipts",
+   "current_fytd_budget_amt": "2527912702661.06",
+   "current_month_budget_amt": "696831124248.53"
+  },
+  {
+   "record_date": "2026-04-30",
+   "classification_desc": "Total Surplus (+) or Deficit (-)",
+   "current_fytd_budget_amt": "-953554799303.19",
+   "current_month_budget_amt": "215024140197.77"
+  },
+  {
+   "record_date": "2026-04-30",
+   "classification_desc": "Total On-Budget and Off-Budget Financing",
+   "current_fytd_budget_amt": "953554799303.19",
+   "current_month_budget_amt": "-215024140197.77"
+  },
+  {
+   "record_date": "2026-04-30",
+   "classification_desc": "Borrowing from the Public",
+   "current_fytd_budget_amt": "932417871066.59",
+   "current_month_budget_amt": "-160234253106.77"
+  },
+  {
+   "record_date": "2026-04-30",
+   "classification_desc": "Off-Budget Receipts",
+   "current_fytd_budget_amt": "792220694123.20",
+   "current_month_budget_amt": "140509000000.00"
+  },
+  {
+   "record_date": "2026-04-30",
+   "classification_desc": "Total Outlays",
+   "current_fytd_budget_amt": "4273688196087.45",
+   "current_month_budget_amt": "622315984050.76"
+  },
+  {
+   "record_date": "2026-04-30",
+   "classification_desc": "On-Budget Outlays",
+   "current_fytd_budget_amt": "3404683195873.31",
+   "current_month_budget_amt": "501956787057.53"
+  },
+  {
+   "record_date": "2026-04-30",
+   "classification_desc": "Off-Budget Outlays",
+   "current_fytd_budget_amt": "869005000214.14",
+   "current_month_budget_amt": "120359196993.23"
+  }
+ ],
+ "meta": {
+  "count": 60,
+  "labels": {
+   "record_date": "Record Date",
+   "classification_desc": "Classification Description",
+   "current_fytd_budget_amt": "Current Fiscal Year to Date Budget Amount",
+   "current_month_budget_amt": "Current Month Budget Amount"
+  },
+  "dataTypes": {
+   "record_date": "DATE",
+   "classification_desc": "STRING",
+   "current_fytd_budget_amt": "CURRENCY",
+   "current_month_budget_amt": "CURRENCY"
+  },
+  "dataFormats": {
+   "record_date": "YYYY-MM-DD",
+   "classification_desc": "String",
+   "current_fytd_budget_amt": "$10.20",
+   "current_month_budget_amt": "$10.20"
+  },
+  "total-count": 2055,
+  "total-pages": 35
+ },
+ "links": {
+  "self": "&page%5Bnumber%5D=1&page%5Bsize%5D=60",
+  "first": "&page%5Bnumber%5D=1&page%5Bsize%5D=60",
+  "prev": null,
+  "next": "&page%5Bnumber%5D=2&page%5Bsize%5D=60",
+  "last": "&page%5Bnumber%5D=35&page%5Bsize%5D=60"
+ }
+}

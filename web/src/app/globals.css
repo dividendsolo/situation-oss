@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Barlow";
+  src: url("/fonts/barlow-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Barlow";
+  src: url("/fonts/barlow-500.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("/fonts/barlow-condensed-600.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("/fonts/barlow-condensed-700.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/fonts/jetbrains-mono.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Barlow Fallback";
+  src: local("Arial"), local("Liberation Sans"), local("Helvetica");
+  size-adjust: 96.3%;
+  ascent-override: 103.85%;
+  descent-override: 20.77%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "JetBrains Mono Fallback";
+  src: local("Courier New"), local("Liberation Mono");
+  size-adjust: 99.98%;
+  ascent-override: 102.02%;
+  descent-override: 30.01%;
+  line-gap-override: 0%;
+}
+
+:root {
+  --font-barlow: "Barlow";
+  --font-barlow-condensed: "Barlow Condensed";
+  --font-jetbrains-mono: "JetBrains Mono";
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --press-scale: 0.97;
+  --press-duration: 160ms;
+  --press-brightness: 0.92;
+}
+
+@theme {
+  --color-ground: #0b0c0e;
+  --color-raised: #121417;
+  --color-rule: #23262b;
+  --color-text: #e8eaed;
+  --color-body: #b7bcc4;
+  --color-muted: #8b919a;
+  --color-off: #3a3f47;
+  --color-ring: #5b616a;
+  --color-amber: #f5b842;
+  --color-amber-line: #5a4316;
+  --color-blue: #7aa7cf;
+  --color-blue-line: #1f3a52;
+  --color-alert: #f87171;
+  --color-green: #4ade80;
+  --font-display: var(--font-barlow-condensed), "Arial Narrow", sans-serif;
+  --font-sans: var(--font-barlow), "Barlow Fallback", system-ui, sans-serif;
+  --font-mono:
+    var(--font-jetbrains-mono), "JetBrains Mono Fallback", ui-monospace,
+    "SF Mono", Menlo, monospace;
+}
+
+body {
+  background: var(--color-ground);
+  color: var(--color-body);
+  font-family: var(--font-sans);
+}

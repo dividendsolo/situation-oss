@@ -1,0 +1,7 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "YouTube channel ids are public"
+regexTarget = "secret"
+regexes = ['''^UC[0-9A-Za-z_-]{22}$''']

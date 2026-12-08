@@ -1,0 +1,1 @@
+ALTER TABLE "headlines" ADD COLUMN "llm_claimed_at" timestamp with time zone;

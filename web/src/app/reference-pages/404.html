@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>No signal · SITUATION (404)</title>
+    <meta name="viewport" content="initial-scale=1, width=device-width">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <style>
+      @font-face { font-family: "Barlow"; src: url("/fonts/barlow-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+      @font-face { font-family: "Barlow Condensed"; src: url("/fonts/barlow-condensed-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+      @font-face { font-family: "JetBrains Mono"; src: url("/fonts/jetbrains-mono.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: #0b0c0e; color: #e8eaed; font: 16px/1.5 "Barlow", system-ui, sans-serif; }
+      a { color: #e8eaed; }
+      a:hover { color: #f5b842; }
+      :focus-visible { outline: 2px solid #f5b842; outline-offset: 2px; }
+      .page { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; background-image: repeating-linear-gradient(0deg, rgba(255,255,255,0.025) 0 1px, transparent 1px 3px); }
+      .mono { font-family: "JetBrains Mono", ui-monospace, Menlo, monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; }
+      .bar { display: flex; justify-content: center; align-items: center; text-align: center; min-height: 26px; padding: 4px 12px; background: #f87171; color: #0b0c0e; font-weight: 600; letter-spacing: 0.24em; }
+      header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 40px; border-bottom: 1px solid #23262b; }
+      .brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none; font-family: "JetBrains Mono", ui-monospace, Menlo, monospace; font-size: 14px; font-weight: 600; letter-spacing: 0.22em; }
+      .ghost { display: inline-flex; align-items: center; min-height: 44px; padding: 9px 14px; border: 1px solid #23262b; border-radius: 4px; color: #8b919a; text-decoration: none; }
+      .ghost:hover { border-color: #8b919a; color: #e8eaed; }
+      main { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; padding: 48px 24px; }
+      .stack { width: 100%; max-width: 760px; display: flex; flex-direction: column; gap: 28px; align-items: flex-start; }
+      .readout { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 24px; width: 100%; padding: 12px 0; border-top: 1px solid #23262b; border-bottom: 1px solid #23262b; color: #7aa7cf; }
+      .readout b { color: #e8eaed; font-weight: inherit; overflow-wrap: anywhere; }
+      .readout .red { color: #f87171; }
+      .readout .green { color: #4ade80; }
+      h1 { margin: 0; font-family: "Barlow Condensed", "Arial Narrow", sans-serif; font-weight: 700; font-size: 128px; line-height: 0.9; letter-spacing: -0.01em; text-transform: uppercase; }
+      p { margin: 0; font-size: 18px; color: #b7bcc4; max-width: 520px; }
+      .actions { display: flex; align-items: center; gap: 8px 20px; flex-wrap: wrap; }
+      .cta { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 56px; padding: 0 28px; background: #f5b842; color: #0b0c0e; text-decoration: none; font-family: "Barlow Condensed", "Arial Narrow", sans-serif; font-weight: 700; font-size: 22px; letter-spacing: 0.08em; text-transform: uppercase; border-radius: 3px; }
+      .cta:hover { color: #0b0c0e; filter: brightness(1.08); }
+      .text { display: inline-flex; align-items: center; min-height: 44px; color: #8b919a; text-decoration: none; font-size: 12px; letter-spacing: 0.1em; }
+      footer { border-top: 1px solid #23262b; padding: 20px 40px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; color: #8b919a; letter-spacing: 0.12em; }
+      footer a { color: #8b919a; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+      @media (max-width: 860px) {
+        header, footer { padding: 10px 20px; }
+        main { padding: 32px 20px; align-items: flex-start; }
+        h1 { font-size: 76px; }
+        .readout { grid-template-columns: 1fr; }
+        .cta { width: 100%; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <div class="bar mono">NO SIGNAL // 404 // NOTHING AT THIS ADDRESS</div>
+      <header>
+        <a class="brand" href="/" aria-label="SITUATION, the desk"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="none" stroke="#5b616a" stroke-width="3"/><circle cx="24" cy="24" r="12" fill="none" stroke="#5b616a" stroke-width="3"/><path d="M24 24 L24 3 A21 21 0 0 1 45 24 Z" fill="#f5b842"/><circle cx="24" cy="24" r="3" fill="#e8eaed"/></svg>SITUATION</a>
+        <a class="ghost mono" href="/session/new">Sign in</a>
+      </header>
+      <main>
+        <div class="stack">
+          <div class="readout mono">
+            <span>CODE <b class="red">404</b></span>
+            <span>PATH <b id="path">&mdash;</b></span>
+            <span>DESK <b class="green">OPERATIONAL</b></span>
+          </div>
+          <h1>No signal<br>here.</h1>
+          <p>The address is wrong, or the page moved. The desk itself is up, and every situation is still on the map.</p>
+          <div class="actions">
+            <a class="cta" href="/desk">Back to the desk<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+            <a class="text mono" href="/changelog">What changed lately</a>
+          </div>
+        </div>
+      </main>
+      <footer class="mono">
+        <span>SITUATION · DIVIDEND SOLO</span>
+        <a href="mailto:hello@dividendsolo.com">Questions</a>
+      </footer>
+    </div>
+    <script>document.getElementById("path").textContent = location.pathname</script>
+  </body>
+</html>

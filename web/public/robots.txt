@@ -1,0 +1,6 @@
+User-agent: Bytespider
+User-agent: Reflectionbot
+User-agent: ElevenlabsCrawler
+Disallow: /
+
+Sitemap: https://situation.dividendsolo.com/sitemap.xml

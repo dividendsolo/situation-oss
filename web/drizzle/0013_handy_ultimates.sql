@@ -1,0 +1,1 @@
+ALTER TABLE "people" ADD COLUMN "refunded_period_start" timestamp with time zone;

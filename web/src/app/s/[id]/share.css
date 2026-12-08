@@ -1,0 +1,219 @@
+.share-scan {
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.025) 0 1px,
+    transparent 1px 3px
+  );
+}
+
+.share-navlink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-muted);
+  text-decoration: none;
+}
+
+.share-navlink:hover {
+  color: var(--color-amber);
+}
+
+.share-main {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px;
+}
+
+.share-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 720px;
+  border: 1px solid var(--color-rule);
+  background: var(--color-raised);
+}
+
+.share-cardhead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 16px;
+  padding: 12px 24px;
+  border-bottom: 1px solid var(--color-rule);
+  color: var(--color-blue);
+  font-family: var(--font-mono);
+  font-size: 16px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.share-cardhead span {
+  white-space: nowrap;
+}
+
+.share-cardhead span:last-child {
+  margin-left: auto;
+}
+
+.share-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 26px 24px 24px;
+}
+
+.share-src {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: 16px;
+  letter-spacing: 0.08em;
+  line-height: 1.5;
+}
+
+.share-x,
+.share-name {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.share-x {
+  margin-right: -4px;
+}
+
+.share-name {
+  overflow-wrap: anywhere;
+}
+
+.share-clock {
+  color: var(--color-blue);
+}
+
+.share-line {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+  line-clamp: 5;
+  overflow: hidden;
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1.35;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.share-line:hover {
+  color: var(--color-amber);
+}
+
+.share-line .wire-qt {
+  display: block;
+  margin-top: 10px;
+  padding-left: 12px;
+  border-left: 2px solid var(--color-off);
+  color: var(--color-muted);
+  font-size: 0.75em;
+}
+
+.share-foot {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 24px;
+  border-top: 1px solid var(--color-rule);
+}
+
+.share-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 3px;
+  background: var(--color-amber);
+  color: var(--color-ground);
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: transform 160ms var(--ease-out);
+}
+
+.share-cta:hover {
+  filter: brightness(1.08);
+}
+
+.share-cta:active {
+  transform: scale(0.97);
+}
+
+.share-cta svg {
+  transition: transform 150ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .share-cta:hover svg {
+    transform: translateX(3px);
+  }
+}
+
+.share-line:focus-visible,
+.share-cta:focus-visible,
+.share-navlink:focus-visible {
+  outline: 2px solid var(--color-amber);
+  outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  .share-main {
+    padding: 24px 16px;
+  }
+
+  .share-cardhead {
+    padding: 12px 18px;
+    letter-spacing: 0.1em;
+  }
+
+  .share-body {
+    padding: 22px 18px 20px;
+  }
+
+  .share-line {
+    font-size: 20px;
+  }
+
+  .share-line .wire-qt {
+    font-size: 16px;
+  }
+
+  .share-foot {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 16px 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .share-cta svg {
+    transition: none;
+  }
+  .share-cta {
+    transition: none;
+  }
+  .share-cta:active {
+    transform: none;
+  }
+}

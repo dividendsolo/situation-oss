@@ -1,0 +1,1 @@
+ALTER TABLE "people" ADD COLUMN "subscription_ends_at" timestamp with time zone;

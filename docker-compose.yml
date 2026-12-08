@@ -1,0 +1,58 @@
+name: situation
+
+x-app: &app
+  image: situation-web
+  build:
+    context: .
+    dockerfile: web/Dockerfile
+    args:
+      BETTER_AUTH_URL: ${BETTER_AUTH_URL:-http://localhost:8080}
+  env_file:
+    - path: .env
+      required: false
+  environment:
+    DATABASE_URL: postgres://situation:situation@db:5432/situation
+    BETTER_AUTH_URL: ${BETTER_AUTH_URL:-http://localhost:8080}
+    BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?set BETTER_AUTH_SECRET in .env}
+    X_BEARER_TOKEN: ${X_BEARER_TOKEN:?set X_BEARER_TOKEN in .env}
+  volumes:
+    - ./config:/app/config:ro
+  restart: unless-stopped
+
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: situation
+      POSTGRES_PASSWORD: situation
+      POSTGRES_DB: situation
+    volumes:
+      - db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U situation -d situation"]
+      interval: 2s
+      retries: 30
+    restart: unless-stopped
+
+  web:
+    <<: *app
+    command: bin/docker-entrypoint
+    ports:
+      - "127.0.0.1:${SITUATION_PORT:-8080}:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "bun", "-e", "const r = await fetch('http://127.0.0.1:3000/up'); process.exit(r.ok ? 0 : 1)"]
+      interval: 5s
+      retries: 60
+
+  worker:
+    <<: *app
+    command: bun run worker
+    depends_on:
+      web:
+        condition: service_healthy
+
+volumes:
+  db:

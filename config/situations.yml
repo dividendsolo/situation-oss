@@ -1,0 +1,783 @@
+markets_strip:
+  - group: INDEXES
+    items:
+      - { symbol: "^IXIC", label: "NASDAQ" }
+      - { symbol: "^DJI", label: "DOW" }
+      - { symbol: "^GSPC", label: "S&P 500" }
+      - { symbol: "^RUT", label: "RUSSELL 2000" }
+  - group: ENERGY
+    items:
+      - { symbol: "@CL.1", source: cnbc, label: "WTI", format: usd }
+      - { symbol: "@LCO.1", source: cnbc, label: "BRENT", format: usd }
+      - { symbol: "NG=F", label: "NATGAS", format: usd }
+      - { symbol: "HO=F", label: "DIESEL", format: usd }
+      - { symbol: "RB=F", label: "GASOLINE", format: usd }
+  - group: YIELDS
+    items:
+      - { symbol: "^TYX", label: "US 30Y", format: pct }
+      - { symbol: "^TNX", label: "US 10Y", format: pct }
+      - { symbol: "DX-Y.NYB", label: "DXY" }
+      - { symbol: "^FVX", label: "US 5Y", format: pct }
+      - { symbol: "2YY=F", label: "US 2Y", format: pct }
+      - { symbol: "^IRX", label: "3MO BILL", format: pct }
+  - group: COMMODITIES
+    items:
+      - { symbol: "ZW=F", label: "WHEAT", format: usd }
+      - { symbol: "ZC=F", label: "CORN", format: usd }
+      - { symbol: "ZS=F", label: "SOYBEANS", format: usd }
+      - { symbol: "KC=F", label: "COFFEE", format: usd }
+      - { symbol: "SB=F", label: "SUGAR", format: usd }
+  - group: METALS
+    items:
+      - { symbol: "GC=F", label: "GOLD", format: usd }
+      - { symbol: "SI=F", label: "SILVER", format: usd }
+      - { symbol: "PL=F", label: "PLATINUM", format: usd }
+      - { symbol: "PA=F", label: "PALLADIUM", format: usd }
+      - { symbol: "HG=F", label: "COPPER", format: usd }
+
+x_wire:
+  enabled: true
+  poll_seconds: 60
+  monthly_budget_usd: 10
+
+x_global:
+  - Worldsource24
+  - WW3_Monitor
+  - Faytuks
+  - ItsTheEnforcer
+  - officialrnintel
+
+streamers:
+  - channel_id: "UCTWBp-39z6tvz4-LQB-Z_QA"
+    title: "Mario Nawfal"
+    short: "MARIO"
+  - channel_id: "UCshCsg1YVKli8yBai-wa78w"
+    title: "Lookie Live"
+    short: "LOOKNER"
+
+standing_war: hormuz
+
+one_map: [ hormuz, ukraine, ai_hacking ]
+
+feeds:
+  - name: Al Jazeera
+    url: https://www.aljazeera.com/xml/rss/all.xml
+  - name: BBC World
+    url: https://feeds.bbci.co.uk/news/world/rss.xml
+  - name: gCaptain
+    url: https://gcaptain.com/feed/
+  - name: BleepingComputer
+    url: https://www.bleepingcomputer.com/feed/
+  - name: The Record
+    url: https://therecord.media/feed
+
+roster:
+  grace_days: 14
+  judge_days: 30
+  windows: [ 30, 60, 90 ]
+  story_window_minutes: 30
+  same_area_km: 50
+  echo_max_words: 3
+  bars:
+    x:
+      first_to_break_per_week: 1
+      echo_share_max: 0.5
+    feed:
+      exclusives_per_week: 1
+    pinned:
+      exclusives_per_week: 1
+
+situations:
+  - key: hormuz
+    short: Hormuz
+    name: "Iran / Strait of Hormuz"
+    seo_title: "Strait of Hormuz live map: X, YouTube streams and oil prices | Situation"
+    seo_description: "The Strait of Hormuz on one live map. X posts, YouTube streams, oil prices and Treasury moves on one screen, as they happen."
+    clocks:
+      - { label: TEHRAN, tz: Asia/Tehran, lat: 35.69, lng: 51.39 }
+    x_accounts:
+      - PressTV
+      - PTVBreaking1
+    videos:
+      - channel_id: "UCNye-wNBqNL5ZzHSJj3l8Bg"
+        title: "Al Jazeera English"
+        short: "AL JAZEERA"
+      - channel_id: "UC7fWeaHhqgM4Ry-RMpM2YYw"
+        title: "TRT World"
+        short: "TRT WORLD"
+      - channel_id: "UCM-eRxEc_TutiPIbOS1YYbw"
+        title: "The Enforcer"
+        short: "ENFORCER"
+      - embed_url: "https://www.vesselfinder.com/aismap?zoom=8&lat=26.6&lon=56.5&width=100%25&height=600&names=true&track=false&fleet=false&fleet_name=false&fleet_hide_old_positions=false&clicktoact=false&store_pos=true&ra=https%3A%2F%2Fsituation.dividendsolo.com%2F"
+        title: "Ship Traffic"
+        short: "SHIPS"
+      - embed_url: "https://globe.adsbexchange.com/?lat=26.6&lon=56.5&zoom=8&hideSidebar&hideButtons"
+        title: "Air Traffic"
+        short: "AIR"
+      - embed_url: "https://gpsjam.org/?lat=26.6&lon=56.5&z=5"
+        title: "GPS Jamming"
+        short: "GPS JAM"
+    map:
+      lon: [ 34, 62 ]
+      lat: [ 12, 38 ]
+      adsb: { lat: 26.57, lng: 56.45, nm: 250 }
+      column: { center: [ 48.0, 27.2 ], zoom: 3.35 }
+      wind: 135
+      lines:
+        - { name: US naval blockade, kind: blockade, points: [ [ 59.6, 22.6 ], [ 60.0, 23.7 ], [ 60.3, 24.5 ], [ 60.6, 25.25 ] ] }
+      zones:
+        - name: Iranian restricted zone
+          aliases: [ restricted zone, maritime restricted zone, prohibited area, no-sail zone, exclusion zone ]
+          declared_by: Iran
+          declared_on: "2026-09-09"
+          polygon: [ [ 59.6, 22.6 ], [ 60.6, 25.25 ], [ 60.64, 25.29 ], [ 61.6, 23.6 ] ]
+      flags:
+        - { name: Saudi Arabia, colors: [ "#006c35" ] }
+        - { name: Iran, colors: [ "#239f40", "#ffffff", "#da0000" ] }
+        - { name: Yemen, colors: [ "#ce1126", "#ffffff", "#000000" ] }
+        - { name: Israel, colors: [ "#ffffff", "#0038b8", "#ffffff", "#0038b8", "#ffffff" ] }
+        - { name: UAE, colors: [ "#00732f", "#ffffff", "#000000" ] }
+        - { name: Bahrain, colors: [ "#ce1126" ] }
+        - { name: Oman, colors: [ "#ffffff", "#db161b", "#008000" ] }
+        - { name: Qatar, colors: [ "#8a1538" ] }
+        - { name: Iraq, colors: [ "#ce1126", "#ffffff", "#000000" ] }
+        - { name: Syria, colors: [ "#007a3d", "#ffffff", "#000000" ] }
+        - { name: Lebanon, colors: [ "#ed1c24", "#ffffff", "#ed1c24" ] }
+        - { name: Egypt, colors: [ "#ce1126", "#ffffff", "#000000" ] }
+        - { name: Turkey, colors: [ "#e30a17" ] }
+        - { name: Jordan, colors: [ "#000000", "#ffffff", "#007a3d" ] }
+        - { name: Kuwait, colors: [ "#007a3d", "#ffffff", "#ce1126" ] }
+      actors:
+        - { name: Iran, aliases: [ Iranian, IRGC, Tehran ], lat: 32.65, lng: 51.68, side: iran, lead: true }
+        - { name: Houthis, aliases: [ Houthi, Ansar Allah, Ansarallah, Yemeni Armed Forces ], lat: 15.37, lng: 44.19, side: iran }
+        - { name: Yemeni government, aliases: [ Yemeni PLC, PLC, Presidential Leadership Council, Yemeni air force, Yemeni government forces, Saudi-backed, Saudi-led ], lat: 13.17, lng: 44.77 }
+        - { name: Saudi Arabia, aliases: [ Saudi, Saudis, KSA, Royal Saudi Air Force, RSAF ], lat: 24.71, lng: 46.68 }
+        - { name: Israel, aliases: [ Israeli, IDF, IAF ], lat: 31.8, lng: 35.0, side: us }
+        - { name: US, aliases: [ U.S., United States, CENTCOM, American, USS ], lat: 24.0, lng: 60.0, side: us, lead: true }
+      places:
+        - { name: Jordan, lat: 31.2, lng: 36.5, kind: country, country: Jordan }
+        - { name: Israel, lat: 31.4, lng: 35.0, kind: country, country: Israel }
+        - { name: Iran, aliases: [ Iranian, Iranians ], lat: 32.4, lng: 53.7, kind: country, country: Iran }
+        - { name: Iraq, lat: 33.2, lng: 43.7, kind: country, country: Iraq }
+        - { name: Kuwait, lat: 29.3, lng: 47.5, kind: country, country: Kuwait }
+        - { name: Saudi Arabia, aliases: [ Saudi, KSA ], lat: 24.0, lng: 45.0, kind: country, country: Saudi Arabia }
+        - { name: UAE, aliases: [ United Arab Emirates, Emirates ], lat: 23.9, lng: 54.3, kind: country, country: UAE }
+        - { name: Qatar, lat: 25.3, lng: 51.2, kind: country, country: Qatar }
+        - { name: Bahrain, lat: 26.1, lng: 50.55, kind: country, country: Bahrain }
+        - { name: Oman, lat: 21.5, lng: 56.5, kind: country, country: Oman }
+        - { name: Yemen, lat: 15.5, lng: 47.5, kind: country, country: Yemen }
+        - { name: Lebanon, lat: 33.9, lng: 35.9, kind: country, country: Lebanon }
+        - { name: Syria, lat: 35.0, lng: 38.5, kind: country, country: Syria }
+        - { name: Turkey, aliases: [ Türkiye, Turkiye ], lat: 39.0, lng: 35.0, kind: country, country: Turkey }
+        - { name: Egypt, lat: 27.0, lng: 30.0, kind: country, country: Egypt }
+        - { name: Azerbaijan, lat: 40.2, lng: 47.5, kind: country, country: Azerbaijan }
+        - { name: Gulf of Oman, lat: 24.6, lng: 58.0, kind: waters, waters: [ [ 57.0, 24.0 ], [ 59.0, 25.2 ] ] }
+        - { name: Persian Gulf, aliases: [ Arabian Gulf ], lat: 27.0, lng: 51.5, kind: waters, waters: [ [ 49.8, 26.3 ], [ 53.5, 28.0 ] ], outline: [ [ 56.41, 26.05 ], [ 56.43, 26.33 ], [ 56.38, 26.36 ], [ 56.31, 26.24 ], [ 56.2, 26.23 ], [ 56.07, 26.05 ], [ 56.0, 26.05 ], [ 56.0, 25.88 ], [ 55.94, 25.79 ], [ 55.52, 25.5 ], [ 55.1, 25.04 ], [ 54.75, 24.81 ], [ 54.4, 24.28 ], [ 53.89, 24.08 ], [ 52.65, 24.15 ], [ 52.25, 24.0 ], [ 51.91, 23.99 ], [ 51.79, 24.07 ], [ 51.77, 24.25 ], [ 51.66, 24.25 ], [ 51.61, 24.34 ], [ 51.53, 24.29 ], [ 51.31, 24.34 ], [ 51.42, 24.53 ], [ 51.41, 24.57 ], [ 51.27, 24.61 ], [ 51.43, 24.67 ], [ 51.61, 25.05 ], [ 51.49, 25.52 ], [ 51.57, 25.78 ], [ 51.54, 25.9 ], [ 51.26, 26.15 ], [ 51.0, 25.98 ], [ 50.75, 25.4 ], [ 50.85, 24.89 ], [ 50.8, 24.79 ], [ 50.56, 25.09 ], [ 50.46, 25.42 ], [ 50.24, 25.62 ], [ 50.08, 25.96 ], [ 50.03, 26.11 ], [ 50.16, 26.1 ], [ 50.21, 26.31 ], [ 50.18, 26.4 ], [ 50.03, 26.53 ], [ 50.01, 26.68 ], [ 50.15, 26.66 ], [ 49.99, 26.83 ], [ 49.72, 26.96 ], [ 49.54, 27.15 ], [ 49.41, 27.18 ], [ 49.18, 27.44 ], [ 49.24, 27.49 ], [ 48.91, 27.63 ], [ 48.8, 27.72 ], [ 48.83, 27.8 ], [ 48.81, 27.9 ], [ 48.63, 28.13 ], [ 48.34, 28.76 ], [ 48.18, 28.98 ], [ 48.05, 29.36 ], [ 48.0, 29.39 ], [ 47.85, 29.37 ], [ 47.73, 29.42 ], [ 47.97, 29.62 ], [ 48.14, 29.57 ], [ 48.01, 29.84 ], [ 47.98, 30.01 ], [ 48.14, 30.04 ], [ 48.45, 29.94 ], [ 48.67, 30.03 ], [ 48.83, 30.04 ], [ 48.92, 30.12 ], [ 48.89, 30.33 ], [ 48.92, 30.4 ], [ 49.04, 30.45 ], [ 49.0, 30.51 ], [ 49.22, 30.47 ], [ 49.25, 30.41 ], [ 49.19, 30.38 ], [ 49.1, 30.41 ], [ 49.0, 30.37 ], [ 49.05, 30.31 ], [ 49.43, 30.13 ], [ 49.55, 30.03 ], [ 49.98, 30.21 ], [ 50.07, 30.2 ], [ 50.17, 29.92 ], [ 50.65, 29.42 ], [ 50.68, 29.15 ], [ 50.88, 29.06 ], [ 50.84, 28.93 ], [ 50.87, 28.87 ], [ 51.06, 28.73 ], [ 51.09, 28.51 ], [ 51.28, 28.22 ], [ 51.28, 28.13 ], [ 51.59, 27.86 ], [ 52.03, 27.82 ], [ 52.19, 27.72 ], [ 52.48, 27.62 ], [ 52.6, 27.49 ], [ 52.69, 27.32 ], [ 52.98, 27.14 ], [ 53.45, 26.94 ], [ 53.51, 26.85 ], [ 53.71, 26.73 ], [ 54.07, 26.73 ], [ 54.25, 26.7 ], [ 54.64, 26.51 ], [ 54.76, 26.51 ], [ 54.9, 26.56 ], [ 55.29, 26.79 ], [ 55.42, 26.77 ], [ 55.65, 26.98 ], [ 55.94, 27.04 ], [ 56.12, 27.14 ], [ 56.36, 27.2 ], [ 56.6, 27.15 ], [ 56.6, 26.05 ] ] }
+        - { name: Arabian Sea, lat: 21.5, lng: 62.0, kind: waters, waters: [ [ 60.0, 20.0 ], [ 64.0, 23.5 ] ] }
+        - { name: Red Sea, lat: 21.0, lng: 38.0, kind: waters, waters: [ [ 37.5, 19.5 ], [ 39.0, 22.5 ] ] }
+        - { name: Gulf of Aden, lat: 12.5, lng: 47.0, kind: waters, waters: [ [ 44.5, 11.8 ], [ 50.0, 13.6 ] ] }
+        - { name: Tehran, lat: 35.69, lng: 51.39, kind: capital, country: Iran }
+        - { name: Isfahan, aliases: [ Esfahan ], lat: 32.65, lng: 51.68, kind: city, country: Iran }
+        - { name: Natanz, lat: 33.72, lng: 51.73, kind: site, country: Iran }
+        - { name: Fordow, aliases: [ Fordo ], lat: 34.88, lng: 50.99, kind: site, country: Iran }
+        - { name: Qom, lat: 34.64, lng: 50.88, kind: city, country: Iran }
+        - { name: Karaj, lat: 35.84, lng: 50.94, kind: city, country: Iran }
+        - { name: Tabriz, lat: 38.08, lng: 46.29, kind: city, country: Iran }
+        - { name: East Azerbaijan, aliases: [ East Azerbaijan Province ], lat: 38.08, lng: 46.29, kind: region, country: Iran }
+        - { name: West Azerbaijan, aliases: [ West Azerbaijan Province ], lat: 37.55, lng: 45.08, kind: region, country: Iran }
+        - { name: Urmia, lat: 37.55, lng: 45.08, kind: city, country: Iran }
+        - { name: Piranshahr, aliases: [ Piranshar ], lat: 36.70, lng: 45.14, kind: city, country: Iran }
+        - { name: Oshnavieh, aliases: [ Oshnaviyeh, Ushnaviyeh ], lat: 37.00, lng: 45.13, kind: city, country: Iran }
+        - { name: Mahabad, lat: 36.76, lng: 45.71, kind: city, country: Iran }
+        - { name: Khoy, lat: 38.55, lng: 44.95, kind: city, country: Iran }
+        - { name: Salmas, lat: 38.20, lng: 44.94, kind: city, country: Iran }
+        - { name: Naqadeh, aliases: [ Naghadeh ], lat: 36.95, lng: 45.39, kind: city, country: Iran }
+        - { name: Sardasht, lat: 36.15, lng: 45.48, kind: city, country: Iran }
+        - { name: Kermanshah, aliases: [ Bakhtaran ], lat: 34.31, lng: 47.06, kind: city, country: Iran }
+        - { name: Mashhad, lat: 36.30, lng: 59.61, kind: city, country: Iran }
+        - { name: Shiraz, lat: 29.59, lng: 52.58, kind: city, country: Iran }
+        - { name: Kerman, lat: 30.28, lng: 57.08, kind: city, country: Iran }
+        - { name: Ahvaz, aliases: [ Ahwaz ], lat: 31.32, lng: 48.67, kind: city, country: Iran }
+        - { name: Fars, aliases: [ Fars province ], lat: 29.1, lng: 53.0, kind: region, country: Iran }
+        - { name: Bushehr, aliases: [ Bushire ], lat: 28.97, lng: 50.84, kind: site, country: Iran }
+        - { name: Bandar Abbas, lat: 27.19, lng: 56.28, kind: port, country: Iran }
+        - { name: Qeshm, lat: 26.95, lng: 56.27, kind: port, country: Iran }
+        - { name: Sirik, lat: 26.51, lng: 57.10, kind: base, country: Iran }
+        - { name: Jask, lat: 25.64, lng: 57.77, kind: base, country: Iran }
+        - { name: Minab, lat: 27.15, lng: 57.08, kind: city, country: Iran }
+        - { name: Chabahar, lat: 25.29, lng: 60.64, kind: port, country: Iran }
+        - { name: Kharg, aliases: [ Kharg Island ], lat: 29.23, lng: 50.32, kind: port, country: Iran }
+        - { name: Kish, aliases: [ Kish Island ], lat: 26.53, lng: 53.98, kind: port, country: Iran }
+        - { name: Strait of Hormuz, aliases: [ Hormuz, the strait ], lat: 26.57, lng: 56.45, kind: strait, waters: [ [ 55.7, 26.15 ], [ 56.9, 26.85 ] ] }
+        - { name: Dubai, lat: 25.20, lng: 55.27, kind: city, country: UAE }
+        - { name: Abu Dhabi, lat: 24.45, lng: 54.38, kind: capital, country: UAE }
+        - { name: Al Dhafra, lat: 24.25, lng: 54.55, kind: us_base, country: UAE }
+        - { name: Muwaffaq Salti, aliases: [ Al Salti, Al-Salti, Muwaffaq al-Salti, Azraq ], lat: 31.83, lng: 36.78, kind: us_base, country: Jordan }
+        - { name: Tower 22, aliases: [ Rukban ], lat: 33.31, lng: 38.72, kind: us_base, country: Jordan }
+        - { name: Al Tanf, aliases: [ Al-Tanf, Tanf ], lat: 33.48, lng: 38.63, kind: us_base, country: Syria }
+        - { name: Al Asad, aliases: [ Ain al-Asad, Ain al Asad, Al-Asad ], lat: 33.79, lng: 42.44, kind: us_base, country: Iraq }
+        - { name: Ali Al Salem, aliases: [ Ali Al-Salem ], lat: 29.35, lng: 47.52, kind: us_base, country: Kuwait }
+        - { name: Camp Arifjan, aliases: [ Arifjan ], lat: 28.88, lng: 48.16, kind: us_base, country: Kuwait }
+        - { name: Camp Buehring, aliases: [ Buehring ], lat: 29.75, lng: 47.60, kind: us_base, country: Kuwait }
+        - { name: Prince Sultan, aliases: [ Prince Sultan Air Base, PSAB, Al Kharj ], lat: 24.06, lng: 47.58, kind: us_base, country: Saudi Arabia }
+        - { name: Jebel Ali, lat: 25.01, lng: 55.06, kind: port, country: UAE }
+        - { name: Thumrait, lat: 17.67, lng: 54.02, kind: us_base, country: Oman }
+        - { name: Duqm, lat: 19.65, lng: 57.70, kind: port, country: Oman }
+        - { name: Incirlik, lat: 37.00, lng: 35.43, kind: us_base, country: Turkey }
+        - { name: Camp Lemonnier, aliases: [ Lemonnier, Djibouti ], lat: 11.55, lng: 43.15, kind: us_base, country: Djibouti }
+        - { name: Fujairah, lat: 25.13, lng: 56.33, kind: port, country: UAE }
+        - { name: Doha, lat: 25.29, lng: 51.53, kind: capital, country: Qatar }
+        - { name: Al Udeid, lat: 25.12, lng: 51.31, kind: us_base, country: Qatar }
+        - { name: Manama, aliases: [ NSA Bahrain, Fifth Fleet, 5th Fleet ], lat: 26.22, lng: 50.59, kind: us_base, country: Bahrain }
+        - { name: Kuwait City, lat: 29.38, lng: 47.99, kind: capital, country: Kuwait }
+        - { name: Riyadh, lat: 24.71, lng: 46.68, kind: capital, country: Saudi Arabia }
+        - { name: Dhahran, aliases: [ Ras Tanura, Abqaiq ], lat: 26.27, lng: 50.15, kind: site, country: Saudi Arabia }
+        - { name: Jeddah, lat: 21.49, lng: 39.19, kind: port, country: Saudi Arabia }
+        - { name: Muscat, lat: 23.59, lng: 58.41, kind: capital, country: Oman }
+        - { name: Baghdad, lat: 33.31, lng: 44.37, kind: capital, country: Iraq }
+        - { name: Basra, lat: 30.51, lng: 47.81, kind: port, country: Iraq }
+        - { name: Erbil, lat: 36.19, lng: 44.01, kind: city, country: Iraq }
+        - { name: Sanaa, aliases: [ Sana'a ], lat: 15.37, lng: 44.19, kind: capital, country: Yemen }
+        - { name: Hodeidah, aliases: [ Hudaydah ], lat: 14.80, lng: 42.95, kind: port, country: Yemen }
+        - { name: Aden, lat: 12.79, lng: 45.03, kind: port, country: Yemen }
+        - { name: Al Anad Air Base, aliases: [ Al Anad, Al-Anad ], lat: 13.17, lng: 44.77, kind: base, country: Yemen }
+        - { name: Taiz, aliases: [ Taizz, Ta'izz ], lat: 13.58, lng: 44.02, kind: city, country: Yemen }
+        - { name: Bab el-Mandeb, aliases: [ Bab al-Mandab, Bab el Mandeb ], lat: 12.58, lng: 43.33, kind: strait, waters: [ [ 43.05, 12.35 ], [ 43.55, 12.95 ] ] }
+        - { name: Al Mokha, aliases: [ Mocha, Al-Mokha, Mokha, Mokha port ], lat: 13.32, lng: 43.25, kind: port, country: Yemen }
+        - { name: Hanish Islands, aliases: [ Hanish, Greater Hanish, Hanish al-Kubra ], lat: 13.75, lng: 42.75, kind: site, country: Yemen }
+        - { name: Perim Island, aliases: [ Perim, Mayun, Mayyun ], lat: 12.65, lng: 43.42, kind: site, country: Yemen }
+        - { name: Zuqar Island, aliases: [ Zuqar, Jabal Zuqar ], lat: 14.00, lng: 42.75, kind: site, country: Yemen }
+        - { name: Eilat, lat: 29.56, lng: 34.95, kind: port, country: Israel }
+        - { name: Tel Aviv, lat: 32.08, lng: 34.78, kind: city, country: Israel }
+        - { name: Haifa, lat: 32.79, lng: 34.99, kind: port, country: Israel }
+        - { name: Damascus, lat: 33.51, lng: 36.29, kind: capital, country: Syria }
+        - { name: Beirut, lat: 33.89, lng: 35.50, kind: capital, country: Lebanon }
+        - { name: Amman, lat: 31.95, lng: 35.93, kind: capital, country: Jordan }
+        - { name: Cairo, lat: 30.04, lng: 31.24, kind: capital, country: Egypt }
+        - { name: Abha, lat: 18.22, lng: 42.51, kind: city, country: Saudi Arabia }
+        - { name: Najran, lat: 17.49, lng: 44.13, kind: city, country: Saudi Arabia }
+        - { name: Jizan, aliases: [ Jazan ], lat: 16.89, lng: 42.57, kind: port, country: Saudi Arabia }
+        - { name: Khamis Mushait, aliases: [ Khamis Mushayt, King Khalid Air Base ], lat: 18.30, lng: 42.73, kind: base, country: Saudi Arabia }
+        - { name: Yanbu, aliases: [ Yanbu al Bahr ], lat: 24.09, lng: 38.06, kind: port, country: Saudi Arabia }
+        - { name: Taif, aliases: [ Ta'if ], lat: 21.27, lng: 40.42, kind: city, country: Saudi Arabia }
+        - { name: Dammam, aliases: [ King Fahd International Airport ], lat: 26.43, lng: 50.10, kind: city, country: Saudi Arabia }
+        - { name: Kuhestak, aliases: [ Kohestak, Kohstak ], lat: 26.79, lng: 57.04, kind: city, country: Iran }
+        - { name: Aqaba, aliases: [ King Hussein International Airport ], lat: 29.53, lng: 35.01, kind: port, country: Jordan }
+        - { name: Camp Titin, aliases: [ Camp Titen, Titen camp, Titin camp ], lat: 29.45, lng: 34.98, kind: us_base, country: Jordan }
+        - { name: Prince Hassan, aliases: [ Prince Hassan Air Base, H-5 ], lat: 32.16, lng: 37.15, kind: us_base, country: Jordan }
+        - { name: Mafraq, lat: 32.34, lng: 36.21, kind: city, country: Jordan }
+        - { name: Al Minhad, aliases: [ Minhad ], lat: 25.03, lng: 55.37, kind: us_base, country: UAE }
+        - { name: Sheikh Isa, aliases: [ Shaikh Isa, Isa Air Base ], lat: 25.92, lng: 50.59, kind: us_base, country: Bahrain }
+        - { name: Abu Musa, lat: 25.88, lng: 55.03, kind: site, country: Iran }
+        - { name: Greater Tunb, aliases: [ Tunb, Tonb-e Bozorg ], lat: 26.27, lng: 55.30, kind: site, country: Iran }
+        - { name: Lesser Tunb, aliases: [ Tonb-e Kuchak ], lat: 26.24, lng: 55.14, kind: site, country: Iran }
+        - { name: Larak, lat: 26.85, lng: 56.35, kind: site, country: Iran }
+        - { name: Hormuz Island, aliases: [ Hormoz ], lat: 27.06, lng: 56.46, kind: site, country: Iran }
+        - { name: Sirri, lat: 25.90, lng: 54.53, kind: site, country: Iran }
+        - { name: Lavan, lat: 26.80, lng: 53.30, kind: site, country: Iran }
+        - { name: Khor Fakkan, lat: 25.34, lng: 56.35, kind: port, country: UAE }
+        - { name: Bandar Lengeh, aliases: [ Lengeh ], lat: 26.56, lng: 54.88, kind: port, country: Iran }
+        - { name: Ras al-Khaimah, aliases: [ RAK ], lat: 25.79, lng: 55.95, kind: port, country: UAE }
+        - { name: Asaluyeh, aliases: [ Assaluyeh, South Pars ], lat: 27.47, lng: 52.61, kind: site, country: Iran }
+        - { name: Hormuz shipping lanes, aliases: [ traffic separation scheme, TSS, inbound lane, outbound lane, Omani corridor, southern corridor ], lat: 26.5, lng: 56.475, kind: waters, waters: [ [ 56.2, 26.35 ], [ 56.75, 26.65 ] ] }
+        - { name: Ankara, lat: 39.92, lng: 32.85, kind: capital, country: Turkey }
+        - { name: Mecca, lat: 21.42, lng: 39.83, kind: city, country: Saudi Arabia }
+        - { name: Tabuk, lat: 28.33, lng: 37.63, kind: city, country: Saudi Arabia }
+        - { name: Karachi, lat: 24.85, lng: 67.02, kind: city, country: Pakistan }
+        - { name: Lahore, lat: 31.57, lng: 74.31, kind: city, country: Pakistan }
+        - { name: Kabul, lat: 34.53, lng: 69.19, kind: city, country: Afghanistan }
+        - { name: Khartoum, lat: 15.56, lng: 32.53, kind: city, country: Sudan }
+        - { name: Addis Ababa, lat: 9.04, lng: 38.75, kind: city, country: Ethiopia }
+        - { name: Asmara, lat: 15.34, lng: 38.93, kind: city, country: Eritrea }
+        - { name: Djibouti, lat: 11.81, lng: 42.85, kind: city, country: Djibouti }
+        - { name: Mogadishu, lat: 2.03, lng: 45.34, kind: city, country: Somalia }
+        - { name: Nairobi, lat: -1.30, lng: 36.83, kind: city, country: Kenya }
+        - { name: Tripoli, lat: 32.90, lng: 13.18, kind: city, country: Libya }
+        - { name: Algiers, lat: 36.77, lng: 3.06, kind: city, country: Algeria }
+        - { name: Tunis, lat: 36.80, lng: 10.19, kind: city, country: Tunisia }
+        - { name: Rabat, lat: 34.02, lng: -6.84, kind: city, country: Morocco }
+        - { name: Beijing, lat: 39.91, lng: 116.39, kind: city, country: China }
+    keywords:
+      - iran
+      - hormuz
+      - tehran
+      - tanker
+      - strait
+      - persian gulf
+      - irgc
+      - houthi
+      - red sea
+    stats:
+      oil_through_hormuz:
+        million_barrels_per_day: 4.9
+        period: 2Q 2026
+        source_url: https://www.eia.gov/outlooks/steo/report/energysecurity/article.php
+        source_title: "EIA Global Energy Security Data: oil flows through world chokepoints, by quarter"
+      tanker_gate:
+        a: [ 56.0, 26.2 ]
+        b: [ 56.4, 26.7 ]
+
+  - key: ukraine
+    short: Ukraine
+    name: "Ukraine / Russia"
+    clocks:
+      - { label: KYIV, tz: Europe/Kyiv, lat: 50.45, lng: 30.52 }
+    videos:
+      - channel_id: "UCknLrEdhRCp1aegoMqRaCZg"
+        title: "DW News"
+        short: "DW NEWS"
+    map:
+      lon: [ 22, 51 ]
+      lat: [ 42, 60.5 ]
+      column: { center: [ 36.5, 48.6 ], zoom: 3.66 }
+      flags:
+        - { name: Ukraine, colors: [ "#0057b7", "#ffd700" ] }
+        - { name: Russia, colors: [ "#ffffff", "#0039a6", "#d52b1e" ] }
+      actors:
+        - { name: Ukraine, aliases: [ Ukrainian, Ukrainians, AFU, Kyiv ], lat: 49.0, lng: 32.0, side: ukraine, lead: true }
+        - { name: Russia, aliases: [ Russian, Russians, Moscow, Kremlin ], lat: 51.5, lng: 36.5, side: russia, lead: true, origins: { missile: [ 47.2, 38.9 ] } }
+      wind: 90
+      open_flights: true
+      places:
+        - { name: Ukraine, aliases: [ Ukrainian, Ukrainians ], lat: 49.0, lng: 32.0, kind: country, country: Ukraine }
+        - { name: Russia, aliases: [ Russian, Russians ], lat: 54.0, lng: 39.5, kind: country, country: Russia }
+        - { name: Kyiv, aliases: [ Kiev, Boryspil ], lat: 50.45, lng: 30.52, kind: capital, country: Ukraine }
+        - { name: Kharkiv, aliases: [ Kharkov ], lat: 49.99, lng: 36.23, kind: city, country: Ukraine }
+        - { name: Odesa, aliases: [ Odessa ], lat: 46.48, lng: 30.73, kind: port, country: Ukraine }
+        - { name: Dnipro, lat: 48.46, lng: 35.05, kind: city, country: Ukraine }
+        - { name: Zaporizhzhia, aliases: [ Zaporizhia, Zaporozhye ], lat: 47.84, lng: 35.14, kind: city, country: Ukraine }
+        - { name: Kherson, lat: 46.64, lng: 32.62, kind: city, country: Ukraine }
+        - { name: Mykolaiv, aliases: [ Nikolaev ], lat: 46.98, lng: 31.99, kind: port, country: Ukraine }
+        - { name: Lviv, lat: 49.84, lng: 24.03, kind: city, country: Ukraine }
+        - { name: Sumy, lat: 50.91, lng: 34.80, kind: city, country: Ukraine }
+        - { name: Poltava, lat: 49.59, lng: 34.55, kind: city, country: Ukraine }
+        - { name: Kryvyi Rih, lat: 47.91, lng: 33.39, kind: city, country: Ukraine }
+        - { name: Donetsk, lat: 48.02, lng: 37.80, kind: city, country: Ukraine }
+        - { name: Luhansk, aliases: [ Lugansk ], lat: 48.57, lng: 39.31, kind: city, country: Ukraine }
+        - { name: Mariupol, lat: 47.10, lng: 37.55, kind: port, country: Ukraine }
+        - { name: Melitopol, lat: 46.85, lng: 35.37, kind: city, country: Ukraine }
+        - { name: Kramatorsk, lat: 48.72, lng: 37.56, kind: city, country: Ukraine }
+        - { name: Pokrovsk, lat: 48.28, lng: 37.18, kind: city, country: Ukraine }
+        - { name: Kostiantynivka, aliases: [ Konstantinovka ], lat: 48.53, lng: 37.71, kind: city, country: Ukraine }
+        - { name: Chasiv Yar, lat: 48.59, lng: 37.83, kind: city, country: Ukraine }
+        - { name: Kupiansk, aliases: [ Kupyansk ], lat: 49.71, lng: 37.62, kind: city, country: Ukraine }
+        - { name: Vovchansk, lat: 50.29, lng: 36.94, kind: city, country: Ukraine }
+        - { name: Sevastopol, lat: 44.62, lng: 33.52, kind: base, country: Russia }
+        - { name: Crimea, aliases: [ Simferopol ], lat: 44.95, lng: 34.10, kind: city, country: Russia }
+        - { name: Kerch, aliases: [ Crimean Bridge, Kerch Bridge ], lat: 45.36, lng: 36.47, kind: site, country: Russia }
+        - { name: Snake Island, lat: 45.26, lng: 30.20, kind: site, country: Ukraine }
+        - { name: Kursk, lat: 51.73, lng: 36.19, kind: city, country: Russia }
+        - { name: Belgorod, lat: 50.60, lng: 36.59, kind: city, country: Russia }
+        - { name: Bryansk, lat: 53.24, lng: 34.36, kind: city, country: Russia }
+        - { name: Voronezh, lat: 51.67, lng: 39.18, kind: city, country: Russia }
+        - { name: Rostov, aliases: [ Rostov-on-Don ], lat: 47.24, lng: 39.70, kind: city, country: Russia }
+        - { name: Taganrog, lat: 47.24, lng: 38.90, kind: base, country: Russia }
+        - { name: Krasnodar, lat: 45.04, lng: 38.98, kind: city, country: Russia }
+        - { name: Adygea, lat: 44.60, lng: 40.08, kind: region, country: Russia }
+        - { name: Novorossiysk, lat: 44.72, lng: 37.77, kind: port, country: Russia }
+        - { name: Tuapse, lat: 44.10, lng: 39.07, kind: port, country: Russia }
+        - { name: Sochi, lat: 43.60, lng: 39.73, kind: city, country: Russia }
+        - { name: Engels, lat: 51.48, lng: 46.11, kind: base, country: Russia }
+        - { name: Saratov, lat: 51.53, lng: 46.03, kind: city, country: Russia }
+        - { name: Samara, lat: 53.20, lng: 50.15, kind: city, country: Russia }
+        - { name: Mordovia, lat: 54.19, lng: 45.18, kind: region, country: Russia }
+        - { name: Bashkortostan, aliases: [ Bashkiria ], lat: 54.73, lng: 55.95, kind: region, country: Russia }
+        - { name: Ulyanovsk, lat: 54.31, lng: 48.40, kind: city, country: Russia }
+        - { name: Ryazan, lat: 54.63, lng: 39.74, kind: base, country: Russia }
+        - { name: Moscow, lat: 55.76, lng: 37.62, kind: capital, country: Russia }
+        - { name: Minsk, lat: 53.90, lng: 27.57, kind: capital, country: Belarus }
+        - { name: Chernihiv, lat: 51.50, lng: 31.29, kind: city, country: Ukraine }
+        - { name: Zhytomyr, lat: 50.25, lng: 28.66, kind: city, country: Ukraine }
+        - { name: Vinnytsia, lat: 49.23, lng: 28.47, kind: city, country: Ukraine }
+        - { name: Khmelnytskyi, aliases: [ Khmelnytsky, Starokostiantyniv ], lat: 49.42, lng: 26.98, kind: city, country: Ukraine }
+        - { name: Cherkasy, lat: 49.44, lng: 32.06, kind: city, country: Ukraine }
+        - { name: Kropyvnytskyi, lat: 48.51, lng: 32.26, kind: city, country: Ukraine }
+        - { name: Rivne, lat: 50.62, lng: 26.25, kind: city, country: Ukraine }
+        - { name: Lutsk, lat: 50.75, lng: 25.33, kind: city, country: Ukraine }
+        - { name: Ternopil, lat: 49.55, lng: 25.59, kind: city, country: Ukraine }
+        - { name: Ivano-Frankivsk, lat: 48.92, lng: 24.71, kind: city, country: Ukraine }
+        - { name: Uman, lat: 48.75, lng: 30.22, kind: city, country: Ukraine }
+        - { name: Kremenchuk, lat: 49.07, lng: 33.42, kind: city, country: Ukraine }
+        - { name: Pavlohrad, lat: 48.53, lng: 35.87, kind: city, country: Ukraine }
+        - { name: Nikopol, lat: 47.57, lng: 34.40, kind: city, country: Ukraine }
+        - { name: Enerhodar, aliases: [ Zaporizhzhia Nuclear Power Plant, Zaporizhzhia nuclear plant, ZNPP ], lat: 47.50, lng: 34.66, kind: site, country: Ukraine }
+        - { name: Sloviansk, aliases: [ Slavyansk ], lat: 48.85, lng: 37.61, kind: city, country: Ukraine }
+        - { name: Izium, aliases: [ Izyum ], lat: 49.21, lng: 37.25, kind: city, country: Ukraine }
+        - { name: Lyman, lat: 48.99, lng: 37.80, kind: city, country: Ukraine }
+        - { name: Toretsk, lat: 48.39, lng: 37.85, kind: city, country: Ukraine }
+        - { name: Huliaipole, lat: 47.66, lng: 36.26, kind: city, country: Ukraine }
+        - { name: Orikhiv, lat: 47.57, lng: 35.79, kind: city, country: Ukraine }
+        - { name: Tokmak, lat: 47.25, lng: 35.71, kind: city, country: Ukraine }
+        - { name: Berdyansk, lat: 46.76, lng: 36.79, kind: port, country: Ukraine }
+        - { name: Ochakiv, lat: 46.61, lng: 31.55, kind: port, country: Ukraine }
+        - { name: Chornomorsk, lat: 46.30, lng: 30.65, kind: port, country: Ukraine }
+        - { name: Izmail, lat: 45.35, lng: 28.84, kind: port, country: Ukraine }
+        - { name: Konotop, lat: 51.24, lng: 33.20, kind: city, country: Ukraine }
+        - { name: Shostka, lat: 51.87, lng: 33.48, kind: city, country: Ukraine }
+        - { name: Okhtyrka, lat: 50.31, lng: 34.90, kind: city, country: Ukraine }
+        - { name: Oryol, aliases: [ Orel ], lat: 52.97, lng: 36.06, kind: city, country: Russia }
+        - { name: Tula, lat: 54.19, lng: 37.62, kind: city, country: Russia }
+        - { name: Kaluga, lat: 54.51, lng: 36.26, kind: city, country: Russia }
+        - { name: Smolensk, lat: 54.78, lng: 32.05, kind: city, country: Russia }
+        - { name: Shaikovka, lat: 54.23, lng: 34.37, kind: base, country: Russia }
+        - { name: Lipetsk, lat: 52.61, lng: 39.60, kind: base, country: Russia }
+        - { name: Tambov, lat: 52.72, lng: 41.45, kind: city, country: Russia }
+        - { name: Penza, lat: 53.20, lng: 45.00, kind: city, country: Russia }
+        - { name: Volgograd, lat: 48.71, lng: 44.51, kind: city, country: Russia }
+        - { name: Astrakhan, lat: 46.35, lng: 48.04, kind: city, country: Russia }
+        - { name: Kapustin Yar, lat: 48.57, lng: 45.75, kind: site, country: Russia }
+        - { name: Buturlinovka, lat: 50.83, lng: 40.60, kind: base, country: Russia }
+        - { name: Millerovo, lat: 48.92, lng: 40.39, kind: base, country: Russia }
+        - { name: Morozovsk, lat: 48.35, lng: 41.83, kind: base, country: Russia }
+        - { name: Novoshakhtinsk, lat: 47.76, lng: 39.93, kind: site, country: Russia }
+        - { name: Yeysk, lat: 46.71, lng: 38.28, kind: base, country: Russia }
+        - { name: Primorsko-Akhtarsk, lat: 46.05, lng: 38.17, kind: base, country: Russia }
+        - { name: Anapa, lat: 44.89, lng: 37.32, kind: city, country: Russia }
+        - { name: Feodosia, aliases: [ Feodosiya ], lat: 45.03, lng: 35.38, kind: port, country: Russia }
+        - { name: Dzhankoi, aliases: [ Dzhankoy ], lat: 45.71, lng: 34.39, kind: base, country: Russia }
+        - { name: Saky, aliases: [ Saki ], lat: 45.13, lng: 33.60, kind: base, country: Russia }
+        - { name: Belbek, lat: 44.69, lng: 33.57, kind: base, country: Russia }
+        - { name: Yevpatoria, aliases: [ Yevpatoriya ], lat: 45.19, lng: 33.37, kind: city, country: Russia }
+        - { name: Chisinau, lat: 47.01, lng: 28.86, kind: capital, country: Moldova }
+        - { name: St. Petersburg, aliases: [ Saint Petersburg, Sankt-Peterburg, Petersburg, Leningrad ], lat: 59.96, lng: 30.16, kind: capital, country: Russia }
+        - { name: Helsinki, lat: 60.17, lng: 24.94, kind: capital, country: Finland }
+        - { name: Tallinn, lat: 59.44, lng: 24.76, kind: capital, country: Estonia }
+        - { name: Riga, lat: 56.95, lng: 24.11, kind: capital, country: Latvia }
+        - { name: Warsaw, lat: 52.23, lng: 21.01, kind: capital, country: Poland }
+        - { name: Bucharest, lat: 44.44, lng: 26.10, kind: capital, country: Romania }
+        - { name: Sofia, lat: 42.70, lng: 23.32, kind: capital, country: Bulgaria }
+        - { name: Belgrade, lat: 44.82, lng: 20.45, kind: capital, country: Serbia }
+        - { name: Zagreb, lat: 45.81, lng: 15.98, kind: capital, country: Croatia }
+        - { name: Sarajevo, lat: 43.86, lng: 18.41, kind: capital, country: Bosnia }
+        - { name: Skopje, lat: 42.00, lng: 21.43, kind: capital, country: North Macedonia }
+        - { name: Tirana, lat: 41.33, lng: 19.82, kind: capital, country: Albania }
+        - { name: Podgorica, lat: 42.44, lng: 19.26, kind: capital, country: Montenegro }
+        - { name: Ljubljana, lat: 46.05, lng: 14.51, kind: capital, country: Slovenia }
+        - { name: Athens, lat: 37.98, lng: 23.73, kind: capital, country: Greece }
+        - { name: Stockholm, lat: 59.33, lng: 18.07, kind: capital, country: Sweden }
+        - { name: Oslo, lat: 59.91, lng: 10.74, kind: capital, country: Norway }
+        - { name: Copenhagen, lat: 55.69, lng: 12.57, kind: capital, country: Denmark }
+        - { name: Prague, lat: 50.09, lng: 14.42, kind: capital, country: Czechia }
+        - { name: Vienna, lat: 48.21, lng: 16.37, kind: capital, country: Austria }
+        - { name: Bratislava, lat: 48.14, lng: 17.11, kind: capital, country: Slovakia }
+        - { name: Budapest, lat: 47.50, lng: 19.04, kind: capital, country: Hungary }
+        - { name: Ankara, lat: 39.92, lng: 32.85, kind: capital, country: Turkey }
+        - { name: Tbilisi, lat: 41.69, lng: 44.80, kind: capital, country: Georgia }
+        - { name: Yerevan, lat: 40.18, lng: 44.51, kind: capital, country: Armenia }
+        - { name: Baku, lat: 40.38, lng: 49.83, kind: capital, country: Azerbaijan }
+        - { name: Astana, lat: 51.12, lng: 71.47, kind: capital, country: Kazakhstan }
+        - { name: Tashkent, lat: 41.31, lng: 69.28, kind: capital, country: Uzbekistan }
+        - { name: Baghdad, lat: 33.31, lng: 44.39, kind: capital, country: Iraq }
+        - { name: Istanbul, lat: 41.01, lng: 28.98, kind: city, country: Turkey }
+        - { name: Murmansk, lat: 68.97, lng: 33.07, kind: city, country: Russia }
+        - { name: Vologda, lat: 60.04, lng: 43.12, kind: city, country: Russia }
+        - { name: Cherepovets, lat: 59.12, lng: 37.91, kind: city, country: Russia }
+        - { name: Pskov, lat: 57.82, lng: 28.33, kind: city, country: Russia }
+        - { name: Kazan, lat: 55.79, lng: 49.11, kind: city, country: Russia }
+        - { name: Yekaterinburg, lat: 56.84, lng: 60.60, kind: city, country: Russia }
+        - { name: Chelyabinsk, lat: 55.16, lng: 61.40, kind: city, country: Russia }
+        - { name: Ufa, lat: 54.73, lng: 55.95, kind: city, country: Russia }
+        - { name: Orenburg, lat: 51.77, lng: 55.10, kind: city, country: Russia }
+        - { name: Novosibirsk, lat: 55.03, lng: 82.92, kind: city, country: Russia }
+        - { name: Krasnoyarsk, lat: 56.01, lng: 92.87, kind: city, country: Russia }
+        - { name: Khabarovsk, lat: 51.63, lng: 136.12, kind: city, country: Russia }
+        - { name: Vladivostok, lat: 43.12, lng: 131.89, kind: city, country: Russia }
+        - { name: Barnaul, lat: 53.35, lng: 83.78, kind: city, country: Russia }
+        - { name: Tyumen, lat: 57.15, lng: 65.54, kind: city, country: Russia }
+        - { name: Izhevsk, lat: 56.85, lng: 53.21, kind: city, country: Russia }
+        - { name: Tolyatti, lat: 53.51, lng: 49.42, kind: city, country: Russia }
+        - { name: Cheboksary, lat: 56.14, lng: 47.25, kind: city, country: Russia }
+        - { name: Makhachkala, lat: 42.98, lng: 47.50, kind: city, country: Russia }
+        - { name: Stavropol, lat: 44.86, lng: 43.44, kind: city, country: Russia }
+        - { name: Gomel, lat: 52.42, lng: 31.01, kind: city, country: Belarus }
+        - { name: Mogilev, lat: 53.91, lng: 30.34, kind: city, country: Belarus }
+        - { name: Vitebsk, lat: 55.19, lng: 30.21, kind: city, country: Belarus }
+        - { name: Grodno, lat: 53.68, lng: 23.83, kind: city, country: Belarus }
+        - { name: Brest, lat: 52.09, lng: 23.69, kind: city, country: Belarus }
+        - { name: Tiraspol, lat: 46.84, lng: 29.61, kind: city, country: Moldova }
+        - { name: Uzhhorod, lat: 48.62, lng: 22.30, kind: city, country: Ukraine }
+        - { name: Krakow, lat: 50.05, lng: 20.00, kind: city, country: Poland }
+        - { name: Gdansk, lat: 54.43, lng: 18.80, kind: city, country: Poland }
+        - { name: Lublin, lat: 51.22, lng: 22.55, kind: city, country: Poland }
+        - { name: Rzeszow, lat: 50.01, lng: 22.02, kind: city, country: Poland }
+        - { name: Cluj-Napoca, lat: 46.77, lng: 23.59, kind: city, country: Romania }
+        - { name: Iasi, lat: 47.16, lng: 27.58, kind: city, country: Romania }
+        - { name: Constanta, lat: 44.18, lng: 28.65, kind: city, country: Romania }
+        - { name: Varna, lat: 43.21, lng: 27.92, kind: city, country: Bulgaria }
+        - { name: Plovdiv, lat: 42.14, lng: 24.75, kind: city, country: Bulgaria }
+        - { name: Izmir, lat: 38.42, lng: 27.13, kind: city, country: Turkey }
+        - { name: Trabzon, lat: 41.01, lng: 39.73, kind: city, country: Turkey }
+        - { name: Almaty, lat: 43.24, lng: 76.95, kind: city, country: Kazakhstan }
+    keywords:
+      - ukrain
+      - russia
+      - bryansk
+      - luhansk
+      - donetsk
+      - kharkiv
+      - kherson
+      - zaporizh
+      - dnipro
+      - odesa
+      - kursk
+      - belgorod
+      - sumy
+      - kyiv
+      - moscow
+      - putin
+      - zelensky
+      - crimea
+      - donbas
+      - kremlin
+      - nato
+
+  - key: us_debt
+    short: US Debt
+    name: "US Debt & Currency"
+    clocks:
+      - { label: DC, tz: America/New_York, lat: 38.9, lng: -77.04 }
+    x_accounts:
+      - LukeGromen
+    videos:
+      - channel_id: "UCIALMKvObZNtJ6AmdCLP7Lg"
+        title: "Bloomberg TV"
+        short: "BLOOMBERG"
+    keywords:
+      - national debt
+      - deficit
+      - treasury
+      - federal reserve
+      - the fed
+      - inflation
+      - dollar
+      - bond market
+      - debt ceiling
+      - downgrade
+      - interest rate
+      - tariff
+      - recession
+      - powell
+
+  - key: plague
+    short: Plague
+    name: "Plague Tracker"
+    wins_ties: true
+    clocks:
+      - { label: IRKUTSK, tz: Asia/Irkutsk, lat: 52.29, lng: 104.28 }
+    map:
+      lon: [ 100.5, 111 ]
+      lat: [ 49.8, 54.2 ]
+      column: { center: [ 105.6, 51.9 ], zoom: 5.6 }
+      airliners: false
+      alarm: [ plague, pneumonic, quarantine, quarantined, isolated, isolation, contacts, case, cases, died, death ]
+      places:
+        - { name: Irkutsk, aliases: [ Irkutsk's ], lat: 52.2891, lng: 104.2798, kind: city, priority: 1 }
+        - { name: Shelekhov, aliases: [ Shelekhov's, Shelekhovsky ], lat: 52.2097, lng: 104.0977, kind: city, priority: 1 }
+        - { name: Anti-Plague Institute, aliases: [ anti-plague institute, plague institute, plague research institute ], lat: 52.2748, lng: 104.3220, kind: site, priority: 3 }
+        - { name: Shelekhov Hospital, aliases: [ Shelekhov hospital, Shelekhov district hospital, Shelekhov Central District Hospital ], lat: 52.2123, lng: 104.1019, kind: site, priority: 3 }
+        - { name: Ivano-Matreninsky Hospital, aliases: [ Ivano-Matreninsky ], lat: 52.2806, lng: 104.3221, kind: site, priority: 3 }
+        - { name: Ulan-Ude, aliases: [ Ulan Ude ], lat: 51.8358, lng: 107.5839, kind: city, priority: 1 }
+        - { name: Buryatia, aliases: [ Buryat ], lat: 52.7182, lng: 109.4921, kind: region }
+    keywords:
+      - plague
+      - pneumonic
+      - irkutsk
+      - shelekhov
+      - buryatia
+      - quarantine
+      - rospotrebnadzor
+      - anti-plague institute
+
+  - key: weather
+    short: Weather
+    name: "Weather"
+    clocks:
+      - { label: CENTRAL, tz: America/Chicago }
+    x_accounts:
+      - ryanhallyall
+      - NWS
+    keywords:
+      - hurricane
+      - tornado
+      - tropical storm
+      - severe weather
+      - flash flood
+      - derecho
+    videos:
+      - channel_id: "UCJHAT3Uvv-g3I8H3GhHWV7w"
+        title: "Ryan Hall, Y'all"
+        short: "RYAN HALL"
+
+  - key: ai_hacking
+    short: AI
+    name: "AI / Hacking"
+    keywords:
+      - gpt|claude|gemini|deepseek|grok|llama|mistral|qwen + launch|release|introduc|unveil|debut|roll out|rolls out|rolling out|now available|is here|new model|smarter model|frontier|next generation|next era|hello|can now|built for|built to|build with|start building|lets you
+      - gpt|claude|gemini|deepseek|grok|copilot|codex| api + error|latency|delayed|failing|failures|unavailable|service issues|issues with|unable to|is down|limited availability|logouts
+      - frontier model
+      - foundation model
+      - outage
+      - elevated errors
+      - downtime
+      - service disruption
+      - incident with
+      - unavailable
+      - degraded
+      - cve
+      - zero-day
+      - vulnerabilit
+      - exploit
+      - cyber threat
+      - hack
+      - breach
+      - leak
+      - ransomware
+      - ddos
+      - malware
+      - phishing
+      - botnet
+      - spyware
+      - backdoor
+      - wiper
+      - cyberattack
+      - cyber attack
+      - intrusion
+      - exfiltrat
+      - data theft
+      - stealer
+      - implant
+      - attacker
+      - crypto miner
+      - cryptominer
+      - crypto|defi|stablecoin|bitcoin|ethereum + stolen|heist|theft|siphon|compromised
+      - drained
+      - rekt
+    x_accounts:
+      - vxunderground
+      - BleepinComputer
+    map:
+      lon: [ -170, 180 ]
+      lat: [ -56, 76 ]
+      column: { center: [ -77.04, 38.9 ], zoom: 3 }
+      airliners: false
+      places:
+        - { name: Albania, aliases: [ "Albanian" ], lat: 41, lng: 20, kind: country }
+        - { name: Algeria, aliases: [ "Algerian" ], lat: 28, lng: 3, kind: country }
+        - { name: Angola, aliases: [ "Angolan" ], lat: -12.5, lng: 18.5, kind: country }
+        - { name: Argentina, aliases: [ "Argentine" ], lat: -34, lng: -64, kind: country }
+        - { name: Armenia, aliases: [ "Armenian" ], lat: 40, lng: 45, kind: country }
+        - { name: Australia, aliases: [ "Australian" ], lat: -27, lng: 133, kind: country }
+        - { name: Austria, aliases: [ "Austrian" ], lat: 47.33, lng: 13.33, kind: country }
+        - { name: Azerbaijan, aliases: [ "Azerbaijani" ], lat: 40.5, lng: 47.5, kind: country }
+        - { name: Bahrain, aliases: [ "Bahraini" ], lat: 26, lng: 50.55, kind: country }
+        - { name: Bangladesh, aliases: [ "Bangladeshi" ], lat: 24, lng: 90, kind: country }
+        - { name: Belarus, aliases: [ "Belarusian" ], lat: 53, lng: 28, kind: country }
+        - { name: Belgium, aliases: [ "Belgian" ], lat: 50.83, lng: 4, kind: country }
+        - { name: Bolivia, aliases: [ "Bolivian" ], lat: -17, lng: -65, kind: country }
+        - { name: Bosnia and Herzegovina, aliases: [ "Bosnia", "Bosnian" ], lat: 44, lng: 18, kind: country }
+        - { name: Brazil, aliases: [ "Brazilian" ], lat: -10, lng: -55, kind: country }
+        - { name: Bulgaria, aliases: [ "Bulgarian" ], lat: 43, lng: 25, kind: country }
+        - { name: Cambodia, aliases: [ "Cambodian" ], lat: 13, lng: 105, kind: country }
+        - { name: Cameroon, aliases: [ "Cameroonian" ], lat: 6, lng: 12, kind: country }
+        - { name: Canada, aliases: [ "Canadian" ], lat: 60, lng: -95, kind: country }
+        - { name: Chile, aliases: [ "Chilean" ], lat: -30, lng: -71, kind: country }
+        - { name: China, aliases: [ "Chinese" ], lat: 35, lng: 105, kind: country }
+        - { name: Colombia, aliases: [ "Colombian" ], lat: 4, lng: -72, kind: country }
+        - { name: Costa Rica, aliases: [ "Costa Rican" ], lat: 10, lng: -84, kind: country }
+        - { name: Croatia, aliases: [ "Croatian" ], lat: 45.17, lng: 15.5, kind: country }
+        - { name: Cuba, aliases: [ "Cuban" ], lat: 21.5, lng: -80, kind: country }
+        - { name: Cyprus, aliases: [ "Cypriot" ], lat: 35, lng: 33, kind: country }
+        - { name: Czechia, aliases: [ "Czech Republic", "Czech" ], lat: 49.75, lng: 15.5, kind: country }
+        - { name: Denmark, aliases: [ "Danish" ], lat: 56, lng: 10, kind: country }
+        - { name: Dominican Republic, aliases: [ "Dominican" ], lat: 19, lng: -70.67, kind: country }
+        - { name: Ecuador, aliases: [ "Ecuadorian" ], lat: -2, lng: -77.5, kind: country }
+        - { name: Egypt, aliases: [ "Egyptian" ], lat: 27, lng: 30, kind: country }
+        - { name: Estonia, aliases: [ "Estonian" ], lat: 59, lng: 26, kind: country }
+        - { name: Ethiopia, aliases: [ "Ethiopian" ], lat: 8, lng: 38, kind: country }
+        - { name: Fiji, aliases: [ "Fijian" ], lat: -18, lng: 175, kind: country }
+        - { name: Finland, aliases: [ "Finnish" ], lat: 64, lng: 26, kind: country }
+        - { name: France, aliases: [ "French" ], lat: 46, lng: 2, kind: country }
+        - { name: Georgia, lat: 42, lng: 43.5, kind: country }
+        - { name: Germany, aliases: [ "German" ], lat: 51, lng: 9, kind: country }
+        - { name: Ghana, aliases: [ "Ghanaian" ], lat: 8, lng: -2, kind: country }
+        - { name: Greece, aliases: [ "Greek" ], lat: 39, lng: 22, kind: country }
+        - { name: Hungary, aliases: [ "Hungarian" ], lat: 47, lng: 20, kind: country }
+        - { name: Iceland, aliases: [ "Icelandic" ], lat: 65, lng: -18, kind: country }
+        - { name: India, aliases: [ "Indian" ], lat: 20, lng: 77, kind: country }
+        - { name: Indonesia, aliases: [ "Indonesian" ], lat: -5, lng: 120, kind: country }
+        - { name: Iran, aliases: [ "Iranian" ], lat: 32, lng: 53, kind: country }
+        - { name: Iraq, aliases: [ "Iraqi" ], lat: 33, lng: 44, kind: country }
+        - { name: Ireland, aliases: [ "Irish" ], lat: 53, lng: -8, kind: country }
+        - { name: Israel, aliases: [ "Israeli" ], lat: 31.47, lng: 35.13, kind: country }
+        - { name: Italy, aliases: [ "Italian" ], lat: 42.83, lng: 12.83, kind: country }
+        - { name: Ivory Coast, aliases: [ "Ivorian" ], lat: 8, lng: -5, kind: country }
+        - { name: Jamaica, aliases: [ "Jamaican" ], lat: 18.25, lng: -77.5, kind: country }
+        - { name: Japan, aliases: [ "Japanese" ], lat: 36, lng: 138, kind: country }
+        - { name: Jordan, aliases: [ "Jordanian" ], lat: 31, lng: 36, kind: country }
+        - { name: Kazakhstan, aliases: [ "Kazakh" ], lat: 48, lng: 68, kind: country }
+        - { name: Kenya, aliases: [ "Kenyan" ], lat: 1, lng: 38, kind: country }
+        - { name: Kosovo, aliases: [ "Kosovar" ], lat: 42.67, lng: 21.17, kind: country }
+        - { name: Kuwait, aliases: [ "Kuwaiti" ], lat: 29.5, lng: 45.75, kind: country }
+        - { name: Latvia, aliases: [ "Latvian" ], lat: 57, lng: 25, kind: country }
+        - { name: Lebanon, aliases: [ "Lebanese" ], lat: 33.83, lng: 35.83, kind: country }
+        - { name: Libya, aliases: [ "Libyan" ], lat: 25, lng: 17, kind: country }
+        - { name: Lithuania, aliases: [ "Lithuanian" ], lat: 56, lng: 24, kind: country }
+        - { name: Luxembourg, lat: 49.75, lng: 6.17, kind: country }
+        - { name: Malaysia, aliases: [ "Malaysian" ], lat: 2.5, lng: 112.5, kind: country }
+        - { name: Malta, aliases: [ "Maltese" ], lat: 35.83, lng: 14.58, kind: country }
+        - { name: Mexico, aliases: [ "Mexican" ], lat: 23, lng: -102, kind: country }
+        - { name: Moldova, aliases: [ "Moldovan" ], lat: 47, lng: 29, kind: country }
+        - { name: Mongolia, aliases: [ "Mongolian" ], lat: 46, lng: 105, kind: country }
+        - { name: Montenegro, aliases: [ "Montenegrin" ], lat: 42.5, lng: 19.3, kind: country }
+        - { name: Morocco, aliases: [ "Moroccan" ], lat: 32, lng: -5, kind: country }
+        - { name: Mozambique, aliases: [ "Mozambican" ], lat: -18.25, lng: 35, kind: country }
+        - { name: Myanmar, aliases: [ "Burmese" ], lat: 22, lng: 98, kind: country }
+        - { name: Nepal, aliases: [ "Nepali" ], lat: 28, lng: 84, kind: country }
+        - { name: Netherlands, aliases: [ "Holland", "Dutch" ], lat: 52.5, lng: 5.75, kind: country }
+        - { name: New Zealand, aliases: [ "New Zealander" ], lat: -41, lng: 174, kind: country }
+        - { name: Nigeria, aliases: [ "Nigerian" ], lat: 10, lng: 8, kind: country }
+        - { name: North Korea, aliases: [ "DPRK" ], lat: 40, lng: 127, kind: country }
+        - { name: North Macedonia, aliases: [ "Macedonia" ], lat: 41.83, lng: 22, kind: country }
+        - { name: Norway, aliases: [ "Norwegian" ], lat: 62, lng: 10, kind: country }
+        - { name: Oman, aliases: [ "Omani" ], lat: 21, lng: 57, kind: country }
+        - { name: Pakistan, aliases: [ "Pakistani" ], lat: 30, lng: 70, kind: country }
+        - { name: Panama, aliases: [ "Panamanian" ], lat: 9, lng: -80, kind: country }
+        - { name: Paraguay, aliases: [ "Paraguayan" ], lat: -23, lng: -58, kind: country }
+        - { name: Peru, aliases: [ "Peruvian" ], lat: -10, lng: -76, kind: country }
+        - { name: Philippines, aliases: [ "Filipino" ], lat: 13, lng: 122, kind: country }
+        - { name: Poland, aliases: [ "Polish" ], lat: 52, lng: 20, kind: country }
+        - { name: Portugal, aliases: [ "Portuguese" ], lat: 39.5, lng: -8, kind: country }
+        - { name: Qatar, aliases: [ "Qatari" ], lat: 25.5, lng: 51.25, kind: country }
+        - { name: Romania, aliases: [ "Romanian" ], lat: 46, lng: 25, kind: country }
+        - { name: Russia, aliases: [ "Russian" ], lat: 60, lng: 100, kind: country }
+        - { name: Saudi Arabia, aliases: [ "Saudi" ], lat: 25, lng: 45, kind: country }
+        - { name: Senegal, aliases: [ "Senegalese" ], lat: 14, lng: -14, kind: country }
+        - { name: Serbia, aliases: [ "Serbian" ], lat: 44, lng: 21, kind: country }
+        - { name: Singapore, aliases: [ "Singaporean" ], lat: 1.37, lng: 103.8, kind: country }
+        - { name: Slovakia, aliases: [ "Slovak" ], lat: 48.67, lng: 19.5, kind: country }
+        - { name: Slovenia, aliases: [ "Slovenian" ], lat: 46.12, lng: 14.82, kind: country }
+        - { name: South Africa, aliases: [ "South African" ], lat: -29, lng: 24, kind: country }
+        - { name: South Korea, lat: 37, lng: 127.5, kind: country }
+        - { name: Spain, aliases: [ "Spanish" ], lat: 40, lng: -4, kind: country }
+        - { name: Sri Lanka, aliases: [ "Sri Lankan" ], lat: 7, lng: 81, kind: country }
+        - { name: Sweden, aliases: [ "Swedish" ], lat: 62, lng: 15, kind: country }
+        - { name: Switzerland, aliases: [ "Swiss" ], lat: 47, lng: 8, kind: country }
+        - { name: Syria, aliases: [ "Syrian" ], lat: 35, lng: 38, kind: country }
+        - { name: Taiwan, aliases: [ "Taiwanese" ], lat: 23.5, lng: 121, kind: country }
+        - { name: Tanzania, aliases: [ "Tanzanian" ], lat: -6, lng: 35, kind: country }
+        - { name: Thailand, aliases: [ "Thai" ], lat: 15, lng: 100, kind: country }
+        - { name: Tunisia, aliases: [ "Tunisian" ], lat: 34, lng: 9, kind: country }
+        - { name: Turkey, aliases: [ "Türkiye", "Turkiye", "Turkish" ], lat: 39, lng: 35, kind: country }
+        - { name: UAE, aliases: [ "United Arab Emirates", "Emirates" ], lat: 24, lng: 54, kind: country }
+        - { name: Uganda, aliases: [ "Ugandan" ], lat: 1, lng: 32, kind: country }
+        - { name: Ukraine, aliases: [ "Ukrainian" ], lat: 49, lng: 32, kind: country }
+        - { name: United Kingdom, aliases: [ "UK", "Britain" ], lat: 54, lng: -2, kind: country }
+        - { name: United States, aliases: [ "US", "U.S.", "America", "American" ], lat: 38, lng: -97, kind: country }
+        - { name: Uruguay, aliases: [ "Uruguayan" ], lat: -33, lng: -56, kind: country }
+        - { name: Venezuela, aliases: [ "Venezuelan" ], lat: 8, lng: -66, kind: country }
+        - { name: Vietnam, aliases: [ "Vietnamese" ], lat: 16.17, lng: 107.83, kind: country }
+        - { name: Zambia, aliases: [ "Zambian" ], lat: -15, lng: 30, kind: country }
+        - { name: Zimbabwe, aliases: [ "Zimbabwean" ], lat: -20, lng: 30, kind: country }
+
+join:
+  contact_email: you@example.com

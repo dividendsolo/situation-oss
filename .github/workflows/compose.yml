@@ -1,0 +1,29 @@
+name: Compose
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - docker-compose.yml
+      - bin/compose-smoke
+      - .dockerignore
+      - web/Dockerfile
+      - web/bin/**
+      - web/package.json
+      - web/bun.lock
+      - web/src/config/env.ts
+      - web/src/worker/**
+      - .github/workflows/compose.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compose:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - name: docker compose up with a stub X key, then /up and the worker
+        run: bin/compose-smoke

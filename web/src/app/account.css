@@ -1,0 +1,246 @@
+.account {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+}
+.account-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: var(--a-hit);
+  min-height: var(--a-hit);
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform 160ms var(--ease-out);
+}
+.account-avatar:active {
+  transform: scale(0.97);
+}
+@media (prefers-reduced-motion: reduce) {
+  .account-avatar {
+    transition: none;
+  }
+  .account-avatar:active {
+    transform: none;
+    filter: brightness(0.92);
+  }
+}
+.account-letter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--a-rule);
+  border-radius: 50%;
+  color: var(--a-muted);
+  font: 500 16px / 1 var(--a-mono);
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+.account-avatar:hover .account-letter,
+.account-avatar[aria-expanded="true"] .account-letter {
+  border-color: var(--a-muted);
+  color: var(--a-text);
+}
+.account-pop {
+  position: absolute;
+  top: calc(100% + var(--a-drop, 11px));
+  right: 0;
+  z-index: 60;
+  width: max-content;
+  min-width: 240px;
+  max-width: min(320px, calc(100vw - 20px));
+  background: var(--a-raised);
+  border: 1px solid var(--a-rule);
+  border-radius: 3px;
+  box-shadow: 0 10px 28px
+    color-mix(in srgb, var(--color-ground) 50%, transparent);
+  font: 16px / 1.45 var(--a-mono);
+  letter-spacing: 0.08em;
+  text-align: left;
+  transform-origin: top right;
+  transition:
+    opacity 150ms var(--ease-out),
+    transform 150ms var(--ease-out),
+    display 150ms allow-discrete;
+}
+.account-pop[hidden] {
+  display: none;
+  opacity: 0;
+  transform: scale(0.97);
+}
+@starting-style {
+  .account-pop:not([hidden]) {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+.account-pop.is-keyed {
+  transition: none;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .account-pop[hidden] {
+    transform: none;
+  }
+  @starting-style {
+    .account-pop:not([hidden]) {
+      transform: none;
+    }
+  }
+}
+.account-head {
+  padding: 12px 14px 10px;
+  border-bottom: 1px solid var(--a-rule);
+}
+.account-email {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--a-text);
+  font-size: 16px;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+.account-access {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0 0;
+  color: var(--a-muted);
+  text-transform: uppercase;
+}
+.account-access.is-live {
+  color: var(--a-amber);
+}
+.account-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--a-amber);
+  flex: none;
+}
+.account-items {
+  padding: 4px 0;
+}
+.account-form {
+  display: block;
+  margin: 0;
+}
+.account .account-pop .account-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  min-height: 36px;
+  padding: 0 14px;
+  background: transparent;
+  border: 0;
+  overflow: hidden;
+  color: var(--a-body);
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  text-decoration: none;
+  text-transform: uppercase;
+  user-select: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.account .account-pop .account-item:hover,
+.account .account-pop .account-item:focus-visible {
+  background: var(--a-rule);
+  color: var(--a-text);
+}
+.account .account-pop .account-item:focus-visible {
+  outline: none;
+  box-shadow: inset 2px 0 0 var(--a-amber);
+}
+.account .account-pop .account-item.is-buy {
+  color: var(--a-amber);
+  border-bottom: 1px solid var(--a-rule);
+  margin-bottom: 4px;
+}
+.account .account-pop .account-item.is-out {
+  border-top: 1px solid var(--a-rule);
+  margin-top: 4px;
+}
+.account-aside {
+  color: var(--a-muted);
+}
+nav[aria-label="Site"]:has(.account) {
+  margin-left: auto;
+}
+.account-value {
+  color: var(--a-amber);
+}
+.account-note {
+  display: block;
+  padding: 6px 14px;
+  color: var(--a-muted);
+  letter-spacing: 0.04em;
+  text-transform: none;
+  overflow-wrap: anywhere;
+}
+.account-used {
+  display: block;
+  color: var(--a-muted);
+  letter-spacing: 0.04em;
+  text-transform: none;
+}
+.account-day {
+  white-space: nowrap;
+}
+.account-wrap {
+  white-space: normal;
+}
+.account-key {
+  color: var(--a-amber);
+  transform-origin: top left;
+  transition:
+    opacity 200ms var(--ease-out),
+    transform 200ms var(--ease-out);
+}
+@starting-style {
+  .account-key {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  @starting-style {
+    .account-key {
+      transform: none;
+    }
+  }
+}
+.account-hold {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--color-alert) 22%, transparent);
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 200ms var(--ease-out);
+  pointer-events: none;
+}
+.account-item.is-holding .account-hold {
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 2s linear;
+}
+@media (prefers-reduced-motion: reduce) {
+  .account-hold {
+    clip-path: none;
+    opacity: 0;
+    transition: opacity 200ms var(--ease-out);
+  }
+  .account-item.is-holding .account-hold {
+    opacity: 1;
+    transition: opacity 2s linear;
+  }
+}

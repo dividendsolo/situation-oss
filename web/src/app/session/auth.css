@@ -1,0 +1,306 @@
+.auth2-main {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px;
+}
+
+.auth2 {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 440px;
+  border: 1px solid var(--color-rule);
+  background: var(--color-raised);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.auth2 .site-tick {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  z-index: 2;
+  pointer-events: none;
+}
+.auth2 .site-tick.tl {
+  top: -1px;
+  left: -1px;
+  border-top: 2px solid var(--color-amber);
+  border-left: 2px solid var(--color-amber);
+}
+.auth2 .site-tick.tr {
+  top: -1px;
+  right: -1px;
+  border-top: 2px solid var(--color-amber);
+  border-right: 2px solid var(--color-amber);
+}
+.auth2 .site-tick.bl {
+  bottom: -1px;
+  left: -1px;
+  border-bottom: 2px solid var(--color-amber);
+  border-left: 2px solid var(--color-amber);
+}
+.auth2 .site-tick.br {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 2px solid var(--color-amber);
+  border-right: 2px solid var(--color-amber);
+}
+
+.auth2 .site-mono {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.auth2 .auth-last {
+  margin-left: 10px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-amber);
+  border: 1px solid var(--color-amber);
+  padding: 2px 6px;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.auth2 .site-cardhead {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 24px;
+  border-bottom: 1px solid var(--color-rule);
+  color: var(--color-blue);
+  letter-spacing: 0.16em;
+}
+
+.auth2-body {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 28px 24px 24px;
+}
+.auth2-body h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+}
+.auth2-body p {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 16px;
+}
+
+.auth2-sent {
+  display: contents;
+}
+.auth2-sent > * {
+  animation: auth2-sent-in var(--dur, 600ms) var(--ease-out) var(--delay, 0ms)
+    both;
+}
+.auth2-sent > p {
+  --delay: 80ms;
+  --rise: 8px;
+  --dur: 500ms;
+}
+@keyframes auth2-sent-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--rise, 12px));
+  }
+}
+@keyframes auth2-sent-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+.auth2 .site-flash {
+  margin: 0;
+  padding: 10px 14px;
+  border: 1px solid var(--color-alert);
+  font-family: var(--font-mono);
+}
+
+.auth2-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.auth2-form label {
+  color: var(--color-blue);
+}
+
+.auth2 .site-input {
+  min-height: 48px;
+  padding: 0 14px;
+  border-radius: 3px;
+  border: 1px solid var(--color-rule);
+  background: var(--color-ground);
+  color: var(--color-text);
+  font-family: var(--font-mono);
+  font-size: 16px;
+  line-height: normal;
+}
+.auth2 .site-input:focus {
+  outline: none;
+  border-color: var(--color-amber);
+}
+.auth2 .site-input::placeholder {
+  color: color-mix(in srgb, var(--color-muted) 62.5%, var(--color-ground));
+}
+
+.auth2 .site-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  align-self: stretch;
+  width: 100%;
+  min-height: 52px;
+  margin-top: 4px;
+  padding: 0 28px;
+  border: 0;
+  border-radius: 3px;
+  cursor: pointer;
+  background: var(--color-amber);
+  color: var(--color-ground);
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: normal;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: transform 160ms var(--ease-out);
+}
+.auth2 .site-cta:hover {
+  filter: brightness(1.08);
+}
+.auth2 .site-cta:active {
+  transform: scale(0.97);
+}
+
+.auth2 .site-outline {
+  align-self: stretch;
+  width: 100%;
+  min-height: 48px;
+  margin-top: 4px;
+  padding: 0 20px;
+  border-radius: 3px;
+  cursor: pointer;
+  background: transparent;
+  border: 1px solid var(--color-muted);
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: normal;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: transform 160ms var(--ease-out);
+}
+.auth2 .site-outline:active {
+  transform: scale(0.97);
+}
+
+.auth2 .site-textlink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 2px;
+  color: var(--color-muted);
+  text-decoration: none;
+  letter-spacing: 0.1em;
+}
+.auth2 .site-textlink:hover {
+  color: var(--color-amber);
+}
+
+.auth2 :focus-visible {
+  outline: 2px solid var(--color-amber);
+  outline-offset: 2px;
+}
+
+.auth2 details {
+  border-top: 1px solid var(--color-rule);
+  interpolate-size: allow-keywords;
+}
+.auth2 details::details-content {
+  height: 0;
+  overflow: clip;
+  opacity: 0;
+  transition:
+    height 200ms var(--ease-out),
+    opacity 200ms var(--ease-out),
+    content-visibility 200ms allow-discrete;
+}
+.auth2 details[open]::details-content {
+  height: auto;
+  opacity: 1;
+}
+.auth2 summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 48px;
+  padding: 12px 24px;
+  cursor: pointer;
+  list-style: none;
+  color: var(--color-muted);
+}
+.auth2 summary::-webkit-details-marker {
+  display: none;
+}
+.auth2 summary svg {
+  transition: transform 200ms var(--ease-out);
+}
+.auth2 details[open] summary svg {
+  transform: rotate(180deg);
+}
+.auth2 details .auth2-form {
+  padding: 0 24px 24px;
+}
+
+@media (max-width: 860px) {
+  .auth2-main {
+    align-items: flex-start;
+    padding: 32px 20px;
+  }
+  .auth2 .site-cardhead {
+    letter-spacing: 0.1em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth2-sent > * {
+    animation-name: auth2-sent-fade;
+    animation-delay: 0ms;
+  }
+  .auth2 details::details-content {
+    transition:
+      opacity 200ms var(--ease-out),
+      content-visibility 200ms allow-discrete;
+  }
+  .auth2 summary svg {
+    transition: none;
+  }
+  .auth2 .site-cta,
+  .auth2 .site-outline {
+    transition: none;
+  }
+  .auth2 .site-cta:active,
+  .auth2 .site-outline:active {
+    transform: none;
+  }
+}

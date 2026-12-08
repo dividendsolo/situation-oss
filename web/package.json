@@ -1,0 +1,72 @@
+{
+  "name": "web",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --passWithNoTests",
+    "check": "bun run lint && bun run typecheck",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "bun src/db/migrate-postgres.ts",
+    "worker": "bun src/worker/main.ts",
+    "globe:dots": "bun scripts/build-land-dots.ts",
+    "x:authorize": "bun src/x/authorize-cli.ts",
+    "roster-report": "bun src/roster/report-cli.ts",
+    "places:unknown": "bun src/places/cli.ts",
+    "campaigns": "bun src/analytics/campaign-cli.ts",
+    "embeds:check": "bun src/embeds/cli.ts",
+    "map-rubric": "bun src/rubric/cli.ts",
+    "smoke:prod": "bun scripts/prod-smoke.mjs"
+  },
+  "dependencies": {
+    "@hotwired/stimulus": "3.2.2",
+    "bcryptjs": "^3.0.3",
+    "better-auth": "^1.7.7",
+    "drizzle-orm": "^0.45.4",
+    "earcut": "3.0.1",
+    "globe.gl": "2.46.2",
+    "maplibre-gl": "^6.4.1",
+    "next": "^16.4.5",
+    "nodemailer": "^10.1.0",
+    "oauth-1.0a": "2.2.6",
+    "pg-boss": "^12.37.1",
+    "polygon-clipping": "0.15.7",
+    "postgres": "^3.4.9",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "rss-parser": "^3.13.0",
+    "satori": "^0.63.2",
+    "sharp": "^0.35.5",
+    "three": "0.187.0",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.6"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.5.15",
+    "@electric-sql/pglite": "^0.5.8",
+    "@tailwindcss/postcss": "^4",
+    "@types/bun": "^1.4.2",
+    "@types/node": "^24",
+    "@types/nodemailer": "^8.0.2",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/three": "0.187.0",
+    "drizzle-kit": "^0.31.11",
+    "tailwindcss": "^4",
+    "typescript": "^5",
+    "vitest": "^5.0.3"
+  },
+  "ignoreScripts": [
+    "sharp",
+    "unrs-resolver"
+  ],
+  "trustedDependencies": [
+    "sharp",
+    "unrs-resolver"
+  ]
+}

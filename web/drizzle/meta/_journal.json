@@ -1,0 +1,118 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1791754625663,
+      "tag": "0000_init",
+      "breakpoints": false
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1791755260877,
+      "tag": "0001_people_and_auth",
+      "breakpoints": false
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1791756897924,
+      "tag": "0002_x_wire",
+      "breakpoints": false
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1791757337714,
+      "tag": "0003_market_data",
+      "breakpoints": false
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1791814257047,
+      "tag": "0004_share_hits",
+      "breakpoints": false
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1792154332227,
+      "tag": "0005_youtube_live",
+      "breakpoints": false
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1792363602996,
+      "tag": "0006_wire_llm",
+      "breakpoints": false
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1792368037579,
+      "tag": "0007_llm_claim",
+      "breakpoints": false
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1792627071064,
+      "tag": "0008_equal_prism",
+      "breakpoints": false
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1792773942227,
+      "tag": "0009_broken_reptil",
+      "breakpoints": false
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1793121295918,
+      "tag": "0010_eager_tinkerer",
+      "breakpoints": false
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1793888694592,
+      "tag": "0011_loving_mac_gargan",
+      "breakpoints": false
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1794234890728,
+      "tag": "0012_black_ricochet",
+      "breakpoints": false
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1794363854930,
+      "tag": "0013_handy_ultimates",
+      "breakpoints": false
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1795646382982,
+      "tag": "0014_overconfident_beast",
+      "breakpoints": false
+    },
+    {
+      "idx": 15,
+      "version": "7",
+      "when": 1795980583756,
+      "tag": "0015_fast_karen_page",
+      "breakpoints": false
+    }
+  ]
+}
